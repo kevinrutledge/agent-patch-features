@@ -1,0 +1,71 @@
+# agent-patch-features
+
+Detects and attributes failing agent patches from interpretable shape, diff, and process features.
+
+A coding agent's patch can pass the tests it was graded on and still be wrong. Wang, Pradel, and Liu (ICSE 2026,
+arXiv 2503.15223) ran every developer test in the repository under 877 resolved SWE-bench Verified patches from three
+Claude 3.5 Sonnet agents and found 68 that fail a developer test the gold patch passes. This repo replicates that
+label on a sample, builds the corpus of plausible patches, and trains interpretable models on features of each patch.
+
+## Layout
+
+- `src/counts.py` counts the resolved (instance, submission) pairs on SWE-bench Verified from SWE-bench/experiments.
+- `src/patches.py` fetches the 877 patches and their trajectories from the public submissions bucket and writes the
+  `patches` and `distinct_patches` Parquet tables.
+- `src/labels.py` joins PatchDiff's per-patch labels from the Zenodo archive (10.5281/zenodo.17074796).
+- `src/graded.py` checks each stored patch against the diff its graded run applied.
+- `src/fullsuite.py` runs every developer test file of an instance under a patch in the SWE-bench image, and labels
+  the patch against the gold run with PatchDiff's flaky filter.
+- `src/regrade.py` runs the SWE-bench harness on the stored patches whose graded log does not show them.
+- `src/sample.py` draws the replication sample, stratified by repo, with a positive control.
+- `src/replicate.py` labels the sample with the runner and scores it against PatchDiff.
+- `src/lengths.py` measures patch lengths in encoder tokens, which sets the ceiling's context.
+- `src/features.py` computes each patch's diff features, Kamei et al.'s diff-only change measures over the tracked
+  files and counts of the files the patch creates.
+- `src/shape.py` computes each patch's shape features, ODS's repair patterns ported to Python's `ast`, on each tracked
+  .py file at the base commit and after the patch.
+- `src/process.py` computes each patch's process features from its trajectory, parsed from the three agents' formats
+  to one action sequence, and flags a trajectory that does not write the files its patch changes.
+
+`docs/pilot.md` reports the pilot, and `docs/model-choice.md` the models and their settings.
+
+## Running it
+
+```bash
+uv sync --locked
+git clone --filter=blob:none --no-checkout https://github.com/SWE-bench/experiments.git data/raw/experiments
+git -C data/raw/experiments sparse-checkout set --no-cone '/evaluation/verified/*/metadata.yaml' \
+  '/evaluation/verified/*/results/results.json' '/evaluation/verified/*/per_instance_details.json'
+git -C data/raw/experiments checkout 40f164d
+mkdir -p data/raw/verified data/raw/zenodo
+curl -L -o data/raw/verified/test.parquet https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified/resolve/78f471bf655a3137b2e8a75af1501690ec009ec3/data/test-00000-of-00001.parquet
+curl -L -o data/raw/zenodo/PatchDiff_0908.7z https://zenodo.org/records/17074796/files/PatchDiff_0908.7z
+PYTHONPATH=src uv run python src/counts.py
+PYTHONPATH=src uv run python src/patches.py
+PYTHONPATH=src uv run python src/labels.py
+PYTHONPATH=src uv run python src/graded.py
+PYTHONPATH=src uv run python src/regrade.py
+PYTHONPATH=src uv run python src/sample.py
+PYTHONPATH=src uv run python src/replicate.py
+PYTHONPATH=src uv run --group encoder python src/lengths.py
+PYTHONPATH=src uv run python src/features.py
+PYTHONPATH=src uv run python src/shape.py
+PYTHONPATH=src uv run python src/process.py
+docker pull --platform linux/amd64 swebench/sweb.eval.x86_64.django_1776_django-12209:latest
+docker tag swebench/sweb.eval.x86_64.django_1776_django-12209:latest sweb-eval/django__django-12209:pilot
+PYTHONPATH=src uv run python src/fullsuite.py --instance django__django-12209 \
+  --submission 20241221_codestory_midwit_claude-3-5-sonnet_swe-search --shards 8 --parallel 4
+```
+
+The experiments checkout and the Verified revision are pinned, so the counts and the rows reproduce. `src/graded.py`
+reads each base commit's diff through `gh api`, so it needs an
+authenticated `gh`. The images are amd64 only and run under Rosetta on Apple silicon.
+
+## Tests
+
+```bash
+uv run python -m pytest
+uv run ruff check
+uv run ruff format --check
+uv run mypy
+```

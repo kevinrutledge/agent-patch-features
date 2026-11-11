@@ -1,0 +1,53 @@
+[project]
+name = "agent-patch-features"
+version = "0.1.0"
+description = "Detects and attributes failing agent patches from interpretable shape, diff, and process features."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb",
+    "pyarrow",
+    "pyyaml",
+    "requests",
+    "py7zr",
+    # the harness v5 reads each instance's image and eval script from the dataset row, and the pilot's timings are
+    # measured on this version
+    "swebench==5.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "mypy",
+    "ruff",
+    "types-pyyaml",
+    "types-requests",
+]
+encoder = [
+    "torch",
+    "transformers",
+]
+
+[tool.uv]
+# a research repo run from src/, not a package to build or install
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "B", "UP", "C4", "SIM", "RUF", "BLE"]
+ignore = ["E501", "RUF022", "SIM108"]
+
+[tool.mypy]
+mypy_path = "src"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["py7zr", "py7zr.*", "pyarrow", "pyarrow.*", "swebench", "swebench.*", "transformers", "transformers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
