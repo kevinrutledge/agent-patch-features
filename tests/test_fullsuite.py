@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import subprocess
@@ -218,6 +219,55 @@ def test_run_side_reuses_a_side_whose_work_files_are_unchanged(tmp_path, monkeyp
     assert calls == [0, 1]
     run_side(row, "image", "gold", "patch", tmp_path, 2, 2, 1, None, exclude=["tests/slow/tests.py"])
     assert calls == [0, 1, 0, 1]
+
+
+def stopped_at(stop: int, calls: list[int]):
+    """A shard runner whose shard `stop` is killed partway, as a pause leaves it."""
+    finish = fake_shard(calls)
+
+    def run(image: str, work: Path, shard: int, shards: int, log: Path) -> float:
+        if shard == stop:
+            log.write_text(">>>>> PATCH APPLIED\n")
+            raise KeyboardInterrupt
+        return finish(image, work, shard, shards, log)
+
+    return run
+
+
+def test_run_side_resumes_only_the_shards_that_did_not_finish(tmp_path, monkeypatch):
+    row = {"repo": "django/django", "eval_script": DJANGO_SCRIPT, "test_patch": DJANGO_TEST_PATCH}
+    monkeypatch.setattr(fullsuite, "run_shard", stopped_at(1, []))
+    with pytest.raises(KeyboardInterrupt):
+        run_side(row, "image", "gold", "patch", tmp_path, 2, 1, 1, None)
+    assert not (tmp_path / "records.json").exists()
+    calls: list[int] = []
+    monkeypatch.setattr(fullsuite, "run_shard", fake_shard(calls))
+    records = run_side(row, "image", "gold", "patch", tmp_path, 2, 1, 1, None)
+    assert calls == [1]
+    assert len(records) == 2 * len(fullsuite.parse_output("django/django", DJANGO_LOG))
+    assert json.loads((tmp_path / "walls.json").read_text())["seconds"] == [None, 1.0]
+
+
+def test_run_side_reruns_every_shard_when_the_shard_count_changes(tmp_path, monkeypatch):
+    row = {"repo": "django/django", "eval_script": DJANGO_SCRIPT, "test_patch": DJANGO_TEST_PATCH}
+    monkeypatch.setattr(fullsuite, "run_shard", stopped_at(1, []))
+    with pytest.raises(KeyboardInterrupt):
+        run_side(row, "image", "gold", "patch", tmp_path, 2, 1, 1, None)
+    calls: list[int] = []
+    monkeypatch.setattr(fullsuite, "run_shard", fake_shard(calls))
+    run_side(row, "image", "gold", "patch", tmp_path, 3, 1, 1, None)
+    assert calls == [0, 1, 2]
+
+
+def test_run_side_reruns_every_shard_when_the_work_files_change(tmp_path, monkeypatch):
+    row = {"repo": "django/django", "eval_script": DJANGO_SCRIPT, "test_patch": DJANGO_TEST_PATCH}
+    monkeypatch.setattr(fullsuite, "run_shard", stopped_at(1, []))
+    with pytest.raises(KeyboardInterrupt):
+        run_side(row, "image", "gold", "patch", tmp_path, 2, 1, 1, None)
+    calls: list[int] = []
+    monkeypatch.setattr(fullsuite, "run_shard", fake_shard(calls))
+    run_side(row, "image", "gold", "other patch", tmp_path, 2, 1, 1, None)
+    assert calls == [0, 1]
 
 
 def test_run_side_leaves_no_records_from_an_earlier_run_when_a_run_fails(tmp_path, monkeypatch):

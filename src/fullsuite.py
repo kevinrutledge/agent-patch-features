@@ -383,7 +383,9 @@ def run_side(row: dict, image: str, side: str, patch: str, out: Path, shards: in
 
     A side whose records exist and whose work files are byte for byte the ones this call would write is not run
     again, so a stopped replication resumes at the side it stopped in. The records are written last, so a side that
-    did not finish has none.
+    did not finish has none. Within an unfinished side on local Docker, a shard whose log reached SHARD DONE under the
+    same work files and shard count is kept, and only the rest run, so a stop costs the shards in flight. An Indexed
+    Job runs every index, so on Kubernetes the side starts over. A kept shard's wall seconds are null in walls.json.
     """
     work = out / "work"
     inputs = {
@@ -394,24 +396,39 @@ def run_side(row: dict, image: str, side: str, patch: str, out: Path, shards: in
         inputs["files.txt"] = "".join(f"{file}\t{directive(row['repo'], file)}\n" for file in files)
     if exclude:
         inputs["exclude.txt"] = "".join(f"{file}\n" for file in exclude)
-    # the shard count and the executor are left out, since they change where a run happens and not its record
+    # the shard count and the executor are left out, since they change where a run happens and not its record, and
+    # the shard count is kept in shards.json, since it decides which files a finished shard's log covers
     records_path = out / "records.json"
-    if records_path.exists() and work.is_dir() and {path.name: path.read_text() for path in work.iterdir()} == inputs:
+    shards_path = out / "shards.json"
+    unchanged = work.is_dir() and {path.name: path.read_text() for path in work.iterdir()} == inputs
+    if records_path.exists() and unchanged:
         return json.loads(records_path.read_text())
     records_path.unlink(missing_ok=True)
-    work.mkdir(parents=True, exist_ok=True)
-    for path in work.iterdir():
-        path.unlink()
-    for name, text in inputs.items():
-        (work / name).write_text(text)
-    for log in out.glob("shard-*.log"):
-        log.unlink()
+    resumable = (
+        unchanged and executor == "docker" and shards_path.exists() and json.loads(shards_path.read_text()) == shards
+    )
+    if not resumable:
+        work.mkdir(parents=True, exist_ok=True)
+        for path in work.iterdir():
+            path.unlink()
+        for name, text in inputs.items():
+            (work / name).write_text(text)
+        for log in out.glob("shard-*.log"):
+            log.unlink()
+        shards_path.write_text(json.dumps(shards) + "\n")
     logs = [out / f"shard-{shard}.log" for shard in range(shards)]
+    walls: list[float | None]
     if executor == "kubernetes":
-        walls = run_job(image, work, shards, parallel, logs, out)
+        walls = list(run_job(image, work, shards, parallel, logs, out))
     else:
+        pending = []
+        for shard in range(shards):
+            if not logs[shard].exists() or ">>>>> SHARD DONE" not in logs[shard].read_text(errors="replace"):
+                pending.append(shard)
         with ThreadPoolExecutor(max_workers=parallel) as pool:
-            walls = list(pool.map(lambda shard: run_shard(image, work, shard, shards, logs[shard]), range(shards)))
+            walled = pool.map(lambda shard: run_shard(image, work, shard, shards, logs[shard]), pending)
+            ran = dict(zip(pending, walled, strict=True))
+        walls = [ran.get(shard) for shard in range(shards)]
     records = []
     for log in logs:
         text = log.read_text(errors="replace")
