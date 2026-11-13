@@ -74,6 +74,13 @@ decorator and prepends an import logger to every test file before it runs them, 
 PatchDiff applies the patch with `patch --fuzz=5` alone, and the runner uses the harness's chain, which falls back to
 the same command.
 
+Each file's output is read with SWE-bench's parser for the repo, with one correction for SymPy. SymPy's runner ends
+the last test line of each file with the file's status, `[OK]` or `[FAIL]`, and SWE-bench's parser reads a test's
+status from the end of its line, so it reads no status for that test. A failure there survives only in its banner,
+under the key `file.py:test`, and the same test passing under gold is not read at all, so it can never differ. The
+runner strips the file status before parsing. Unstripped, it hid the failing test of the control `sympy__sympy-24443`,
+and it changes no other SymPy label.
+
 The runner also skips, on the candidate side, every file the timeout killed under gold. A killed file keeps no test
 statuses, so none of its tests passes under gold, and a test is labeled only when it passes under gold, so the skip
 changes no label. For the same reason it skips the candidate reruns of a file the timeout killed in any gold rerun,
@@ -102,6 +109,32 @@ A file averages about 0.7 seconds of test time, and a Django side takes about 7 
 four shards. Gold plus three patches plus 40 flaky reruns of one file took 26 minutes. PatchDiff's 3,600-second
 per-file timeout and 420 GB cache suggest hours a patch, and on Django the run is minutes.
 
+SymPy and pylint run for hours, and the timeout sets the cost. A file the timeout kills spends 3,600 seconds, and the
+candidate side skips every file killed under gold, so gold runs longer than the candidate. Four SymPy instances ran as
+8 shards and the rest as 32, 4 containers at a time.
+
+| Instance | Shards | Gold files | Gold test-file seconds | Killed by the timeout | Candidate test-file seconds | Rerun seconds | Slowest gold shard, seconds |
+|---|---|---|---|---|---|---|---|
+| `pylint-dev__pylint-8898` | 32 | 1,091 | 19,126 | 5 | 1,074 | - | 3,650 |
+| `sympy__sympy-12096` | 8 | 429 | 6,236 | 1 | 2,636 | 35,051 | 4,106 |
+| `sympy__sympy-13372` | 8 | 451 | 15,560 | 1 | 11,935 | - | 5,282 |
+| `sympy__sympy-13551` | 8 | 452 | 15,206 | 1 | 11,142 | 81 | 4,619 |
+| `sympy__sympy-17139` | 8 | 498 | 39,799 | 4 | 24,688 | - | 8,819 |
+| `sympy__sympy-17655` | 32 | 505 | 42,937 | 4 | 27,040 | 183 | 5,187 |
+| `sympy__sympy-19954` | 32 | 549 | 46,448 | 4 | 28,368 | - | 7,014 |
+| `sympy__sympy-20801` | 32 | 555 | 44,604 | 6 | 24,392 | 179 | 8,327 |
+| `sympy__sympy-21847` | 32 | 575 | 48,752 | 6 | 49,028 | - | 7,242 |
+| `sympy__sympy-24443` | 32 | 574 | 154,731 | 26 | 59,141 | 74 | not recorded |
+
+Across these ten instances, 58 files the timeout killed under gold spent 208,800 of the 433,399 gold test-file
+seconds. On `sympy__sympy-24443` they are 93,600 of 154,731, and on pylint 18,000 of 19,126, where the killed files
+are lint inputs under `tests/functional`. A shard holding a killed file runs at least an hour, so the slowest shard
+sets a side's wall time, and more shards shorten only the shards without one. `sympy__sympy-12096` ran before the
+runner skipped files killed under gold, so its candidate ran every file and its reruns ran
+`sympy/integrals/tests/test_integrals.py` 20 times, five to the timeout, after the file timed out in a gold rerun.
+`sympy__sympy-24443`'s shards ran across several stopped runs and were kept on resume, so its wall times are not
+recorded.
+
 ## The sample
 
 `src/sample.py` draws 50 patches from the 877, stratified by repo in proportion with seed 20260: 25 Django, 7 SymPy,
@@ -118,3 +151,23 @@ rate.
 
 A sample of 50 shows whether the runner agrees with PatchDiff patch by patch. It cannot pin the rate closer than
 about 8 points either way.
+
+## Results
+
+The runner and PatchDiff agree on all 50 sample patches. Both call 44 correct, and both call wrong the 4 PatchDiff
+labels `functionality` and the 2 it labels `coding_conventions`. Six of 50 is a rate of 5.6% to 23.8%, Wilson 95%.
+One of the six, CodeStory's `django__django-13012`, is a stored patch that only adds `reproduce_error.py` and differs
+from its graded run, so 5 of 50, 4.3% to 21.4%, match their graded runs and fail the full suite. The runner finds
+all five controls wrong.
+
+On the 11 patches both call wrong, the six and the five controls, the runner confirms the same failing tests as
+PatchDiff on 10. The exception is the control `sympy__sympy-20801`. PatchDiff names `test_UnevaluatedOnFree` in
+`sympy/assumptions/tests/test_sathandlers.py`, which passes under both gold and the patch here. The runner confirms
+only `sympy/testing/tests/test_code_quality.py::test_files`, which fails with "File ends with more than 1 newline" in
+`sympy/core/numbers.py`. Why PatchDiff saw `test_UnevaluatedOnFree` fail is open. Its call-trace decorator and
+import logger are how its run of that file differs from the runner's, and the first place to look.
+
+A test is rerun only when it fails in the first pass, so one pass decides whether a flaky test is checked at all. On
+`sympy__sympy-17655`, `test_issue_2787` in `sympy/concrete/tests/test_sums_products.py` failed in the candidate's
+first pass of a superseded run and passed in this one, so the superseded run sent its file to the 20 reruns and this
+one did not. The protocol is PatchDiff's, so its labels depend on one pass the same way.
