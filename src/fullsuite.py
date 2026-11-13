@@ -53,6 +53,7 @@ PASSED = {"PASSED"}
 FAILED = {"FAILED", "ERROR"}
 FILE_MARKER = re.compile(r"^>>>>> FILE (\S+) RUN (\d+)$", re.M)
 END_MARKER = re.compile(r"^>>>>> END (\S+) RUN (\d+) EXIT (\d+) SECONDS (\S+)$", re.M)
+SYMPY_FILE_STATUS = re.compile(r"\s+\[(OK|FAIL)\]$", re.M)
 
 
 def is_test_file(file_path: str) -> bool:
@@ -216,7 +217,12 @@ def parse_output(repo: str, output: str) -> list[dict]:
         exit_code = int(end.group(3))
         tests: dict[str, str] = {}
         if exit_code != 124:
-            for name, status in parser(output[start.end() : end.start()], None).items():
+            section = output[start.end() : end.start()]
+            if repo == "sympy/sympy":
+                # sympy's runner ends a file's last test line with the file's status, which SWE-bench's parser does
+                # not strip, so that test is otherwise read only from its failure banner, under a key gold never has
+                section = SYMPY_FILE_STATUS.sub("", section)
+            for name, status in parser(section, None).items():
                 key = name if name.startswith(file) else f"{file}::{name}"
                 tests[key] = status
         records.append(

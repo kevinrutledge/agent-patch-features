@@ -53,6 +53,26 @@ test_slow (slow.tests.SlowTests) ... ok
 >>>>> END tests/slow/tests.py RUN 1 EXIT 124 SECONDS 3600.0
 """
 
+SYMPY_LOG = """>>>>> FILE sympy/combinatorics/tests/test_homomorphisms.py RUN 1
+sympy/combinatorics/tests/test_homomorphisms.py[3]
+test_homomorphism ok
+test_isomorphisms ok
+test_check_homomorphism E                                                 [FAIL]
+
+
+________________________________________________________________________________
+___ sympy/combinatorics/tests/test_homomorphisms.py:test_check_homomorphism ____
+sympy.testing.pytest.Failed: DID NOT RAISE
+
+>>>>> END sympy/combinatorics/tests/test_homomorphisms.py RUN 1 EXIT 1 SECONDS 1.3
+>>>>> FILE sympy/core/tests/test_basic.py RUN 1
+sympy/core/tests/test_basic.py[2]
+test_subs ok
+test_atoms ok                                                               [OK]
+
+>>>>> END sympy/core/tests/test_basic.py RUN 1 EXIT 0 SECONDS 1.4
+"""
+
 
 def test_is_test_file_keeps_files_under_a_tests_directory():
     assert is_test_file("tests/sessions_tests/tests.py")
@@ -113,6 +133,12 @@ def test_parse_output_keys_tests_by_file_and_drops_a_timed_out_file():
     assert records[0]["seconds"] == 4.5
     assert records[1]["exit"] == 124
     assert records[1]["tests"] == {}
+
+
+def test_parse_output_reads_the_last_sympy_test_of_a_file():
+    tests = statuses(parse_output("sympy/sympy", SYMPY_LOG))
+    assert tests["sympy/combinatorics/tests/test_homomorphisms.py::test_check_homomorphism"] == "ERROR"
+    assert tests["sympy/core/tests/test_basic.py::test_atoms"] == "PASSED"
 
 
 def test_differing_tests_needs_a_gold_pass_and_a_candidate_failure():
