@@ -155,7 +155,7 @@ about 8 points either way.
 ## Results
 
 The runner and PatchDiff agree on all 50 sample patches. Both call 44 correct, and both call wrong the 4 PatchDiff
-labels `functionality` and the 2 it labels `coding_conventions`. Six of 50 is a rate of 5.6% to 23.8%, Wilson 95%.
+labels `functionality` and the 2 it labels `coding_conventions`. Six of 50 is a rate of 5.6% to 23.8%, Wilson 95%. The paper and `src/labels.py` count only `functionality` as wrong, so like for like the sample has 4 of 50, 3.2% to 18.8%, against PatchDiff's 68 of 877, and 3 of the 49 that remain once the stale `django__django-13012` is dropped. `src/label_split.py` counts both and checks a rule with no reader, a convention failure when SymPy's code-quality check is the only confirmed failing test, which matches PatchDiff's category on all 6 sample differences and 4 of the 5 controls, the miss `sympy__sympy-20801`.
 One of the six, CodeStory's `django__django-13012`, is a stored patch that only adds `reproduce_error.py` and differs
 from its graded run, so 5 of 50, 4.3% to 21.4%, match their graded runs and fail the full suite. The runner finds
 all five controls wrong.

@@ -19,6 +19,8 @@ label on a sample, builds the corpus of plausible patches, and trains interpreta
 - `src/regrade.py` runs the SWE-bench harness on the stored patches whose graded log does not show them.
 - `src/sample.py` draws the replication sample, stratified by repo, with a positive control.
 - `src/replicate.py` labels the sample with the runner and scores it against PatchDiff.
+- `src/label_split.py` counts the sample under the paper's functional-only label and the thesis label, beside the
+  runner's raw difference, with Wilson and Clopper-Pearson intervals and their exact coverage.
 - `src/lengths.py` measures patch lengths in encoder tokens, which sets the ceiling's context.
 - `src/features.py` computes each patch's diff features, Kamei et al.'s diff-only change measures over the tracked
   files and counts of the files the patch creates.
@@ -47,6 +49,7 @@ PYTHONPATH=src uv run python src/graded.py
 PYTHONPATH=src uv run python src/regrade.py
 PYTHONPATH=src uv run python src/sample.py
 PYTHONPATH=src uv run python src/replicate.py
+PYTHONPATH=src uv run python src/label_split.py
 PYTHONPATH=src uv run --group encoder python src/lengths.py
 PYTHONPATH=src uv run python src/features.py
 PYTHONPATH=src uv run python src/shape.py
