@@ -6,15 +6,18 @@ submissions are drawn so each harness stays intact, single-attempt entries befor
 seed. `corpus/selection.csv` is committed, so the draw exists before any label does.
 """
 
+import argparse
 import csv
 import io
 import json
 import random
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
 
 from counts import VERIFIED
+from patches import list_keys
 
 __all__ = [
     "FAMILIES",
@@ -32,6 +35,8 @@ __all__ = [
 COUNTS = Path("data/derived/counts.json")
 SELECTION = Path("corpus/selection.csv")
 MODELS = Path("corpus/models.csv")
+BUCKET = Path("corpus/bucket.csv")
+BUCKET_ROOT = "s3://swe-bench-submissions/"
 TARGET = 12800
 SEED = 20261129
 FAMILIES = ["anthropic", "openai", "google", "open_weight"]
@@ -62,7 +67,12 @@ def family(model: str) -> str | None:
     return None
 
 
-def inventory(verified: Path, resolved: dict[str, int], named: dict[str, dict] | None = None) -> list[dict]:
+def inventory(
+    verified: Path,
+    resolved: dict[str, int],
+    named: dict[str, dict] | None = None,
+    bucket: dict[str, dict] | None = None,
+) -> list[dict]:
     """One row per submission with its family, models, attempts, resolved count, and trajectories, and the reason it is
     left out: no trajectories, no model named, or models from several families or an unlisted vendor."""
     rows = []
@@ -79,6 +89,7 @@ def inventory(verified: Path, resolved: dict[str, int], named: dict[str, dict] |
         else:
             families = {family(str(model)) for model in models} - {"embedding"}
         trajs = (meta.get("assets") or {}).get("trajs")
+        logs = (meta.get("assets") or {}).get("logs")
         attempts = str((tags.get("system") or {}).get("attempts"))
         chosen_family = LABELED.get(entry.name) or (families.pop() if len(families) == 1 else None)
         reason = ""
@@ -90,6 +101,10 @@ def inventory(verified: Path, resolved: dict[str, int], named: dict[str, dict] |
             reason = "no model named"
         elif chosen_family is None:
             reason = "models from several families or an unlisted vendor"
+        elif bucket is not None and entry.name in bucket and int(bucket[entry.name]["trajs_objects"]) == 0:
+            reason = "no trajectories in the bucket"
+        elif bucket is not None and entry.name in bucket and int(bucket[entry.name]["logs_objects"]) == 0:
+            reason = "no logs in the bucket"
         rows.append(
             {
                 "entry": entry.name,
@@ -98,6 +113,7 @@ def inventory(verified: Path, resolved: dict[str, int], named: dict[str, dict] |
                 "attempts": attempts,
                 "resolved": resolved.get(entry.name, 0),
                 "trajs": trajs or "",
+                "logs": logs or "",
                 "excluded": reason,
             }
         )
@@ -144,7 +160,7 @@ def select(rows: list[dict], target: int = TARGET, seed: int = SEED) -> list[str
 def render(rows: list[dict], chosen: list[str]) -> str:
     """The inventory as CSV with a selected column, so a test can compare the committed file with a rebuild."""
     out = io.StringIO()
-    columns = ["entry", "family", "models", "attempts", "resolved", "trajs", "excluded", "selected"]
+    columns = ["entry", "family", "models", "attempts", "resolved", "trajs", "logs", "excluded", "selected"]
     writer = csv.DictWriter(out, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     picked = set(chosen)
@@ -153,9 +169,43 @@ def render(rows: list[dict], chosen: list[str]) -> str:
     return out.getvalue()
 
 
+def count_objects(url: str) -> int:
+    """The number of objects under an asset path in the public bucket, or 0 for a path outside it."""
+    if not url.startswith(BUCKET_ROOT):
+        return 0
+    return len(list_keys(url.removeprefix(BUCKET_ROOT).rstrip("/") + "/"))
+
+
+def check_bucket(rows: list[dict]) -> str:
+    """Each candidate's trajectory and log object counts as CSV, since metadata can name an asset path the bucket holds
+    nothing under, and a submission with no logs has no graded patch to label or check."""
+    candidates = [row for row in rows if not row["excluded"]]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        counted = list(pool.map(lambda row: (count_objects(row["trajs"]), count_objects(row["logs"])), candidates))
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["entry", "trajs_objects", "logs_objects"])
+    for row, (trajs, logs) in zip(candidates, counted, strict=True):
+        writer.writerow([row["entry"], trajs, logs])
+    return out.getvalue()
+
+
+def read_bucket(path: Path = BUCKET) -> dict[str, dict]:
+    with path.open() as handle:
+        return {row["entry"]: row for row in csv.DictReader(handle)}
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--check-bucket", action="store_true", help="list the bucket again and rewrite corpus/bucket.csv"
+    )
+    args = parser.parse_args()
     resolved = json.loads(COUNTS.read_text())["resolved_per_submission"]
-    rows = inventory(VERIFIED, resolved, named_models())
+    if args.check_bucket or not BUCKET.exists():
+        BUCKET.parent.mkdir(exist_ok=True)
+        BUCKET.write_text(check_bucket(inventory(VERIFIED, resolved, named_models())))
+    rows = inventory(VERIFIED, resolved, named_models(), read_bucket())
     chosen = select(rows)
     SELECTION.parent.mkdir(exist_ok=True)
     SELECTION.write_text(render(rows, chosen))

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from counts import VERIFIED
-from selection import COUNTS, LABELED, SELECTION, family, inventory, named_models, render, select
+from selection import BUCKET, COUNTS, LABELED, SELECTION, family, inventory, named_models, read_bucket, render, select
 
 
 def test_family_names_each_vendor_and_sets_embeddings_aside():
@@ -71,9 +71,11 @@ def test_labeled_entries_are_drawn_before_any_other():
     assert labeled in select(rows, target=400, seed=1)
 
 
-@pytest.mark.skipif(not COUNTS.exists() or not VERIFIED.exists(), reason="raw experiments not downloaded")
+@pytest.mark.skipif(
+    not COUNTS.exists() or not VERIFIED.exists() or not BUCKET.exists(), reason="raw experiments not downloaded"
+)
 def test_committed_selection_rebuilds_byte_for_byte():
-    rows = inventory(VERIFIED, json.loads(COUNTS.read_text())["resolved_per_submission"], named_models())
+    rows = inventory(VERIFIED, json.loads(COUNTS.read_text())["resolved_per_submission"], named_models(), read_bucket())
     assert SELECTION.read_text() == render(rows, select(rows))
 
 
@@ -87,3 +89,18 @@ def test_a_named_model_fills_an_entry_whose_metadata_names_none_and_mixed_stays_
     rows = {row["entry"]: row for row in inventory(tmp_path, {}, named)}
     assert rows["a_unnamed"]["family"] == "google" and rows["a_unnamed"]["excluded"] == ""
     assert rows["b_mixed"]["excluded"] == "models from several families or an unlisted vendor"
+
+
+def test_an_entry_with_no_trajectories_or_no_logs_in_the_bucket_is_left_out(tmp_path):
+    write_entry(tmp_path, "a_ok", ["gpt-4o"])
+    write_entry(tmp_path, "b_notrajs", ["gpt-4o"])
+    write_entry(tmp_path, "c_nologs", ["gpt-4o"])
+    bucket = {
+        "a_ok": {"trajs_objects": "5", "logs_objects": "9"},
+        "b_notrajs": {"trajs_objects": "0", "logs_objects": "9"},
+        "c_nologs": {"trajs_objects": "5", "logs_objects": "0"},
+    }
+    rows = {row["entry"]: row for row in inventory(tmp_path, {}, {}, bucket)}
+    assert rows["a_ok"]["excluded"] == ""
+    assert rows["b_notrajs"]["excluded"] == "no trajectories in the bucket"
+    assert rows["c_nologs"]["excluded"] == "no logs in the bucket"

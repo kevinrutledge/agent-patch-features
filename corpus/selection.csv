@@ -1,176 +1,176 @@
-entry,family,models,attempts,resolved,trajs,excluded,selected
-20231010_rag_claude2,anthropic,claude-2,1,22,,no trajectories,0
-20231010_rag_gpt35,,,1,2,,no trajectories,0
-20231010_rag_swellama13b,,,1,6,,no trajectories,0
-20231010_rag_swellama7b,open_weight,SWE-Llama,1,7,,no trajectories,0
-20240402_rag_claude3opus,anthropic,claude-3-opus-20240229,2+,35,,no trajectories,0
-20240402_rag_gpt4,openai,gpt-4-1106-preview,2+,14,,no trajectories,0
-20240402_sweagent_claude3opus,anthropic,claude-3-opus-20240229,1,79,s3://swe-bench-submissions/verified/20240402_sweagent_claude3opus/trajs,,0
-20240402_sweagent_gpt4,openai,gpt-4-1106-preview,1,112,s3://swe-bench-submissions/verified/20240402_sweagent_gpt4/trajs,,1
-20240509_amazon-q-developer-agent-20240430-dev,,,2+,128,,no trajectories,0
-20240612_MASAI_gpt4o,openai,gpt-4o-2024-08-06,2+,163,s3://swe-bench-submissions/verified/20240612_MASAI_gpt4o/trajs,,0
-20240615_appmap-navie_gpt4o,openai,gpt-4o-2024-05-13,2+,131,,no trajectories,0
-20240617_factory_code_droid,,,2+,185,,no trajectories,0
-20240620_sweagent_claude3.5sonnet,anthropic,claude-3-5-sonnet-20241022,1,168,s3://swe-bench-submissions/verified/20240620_sweagent_claude3.5sonnet/trajs,,0
-20240628_autocoderover-v20240620,openai,gpt-4o-2024-05-13,2+,192,,no trajectories,0
-20240721_amazon-q-developer-agent-20240719-dev,,,2+,194,s3://swe-bench-submissions/verified/20240721_amazon-q-developer-agent-20240719-dev/trajs,no model named,0
-20240728_sweagent_gpt4o,openai,gpt-4o-2024-05-13,1,116,s3://swe-bench-submissions/verified/20240728_sweagent_gpt4o/trajs,,1
-20240820_epam-ai-run-gpt-4o,openai,gpt-4o-2024-08-06,2+,120,s3://swe-bench-submissions/verified/20240820_epam-ai-run-gpt-4o/trajs,,1
-20240820_honeycomb,,,2+,203,s3://swe-bench-submissions/verified/20240820_honeycomb/trajs,no model named,0
-20240824_gru,,,2+,226,s3://swe-bench-submissions/verified/20240824_gru/trajs,no model named,0
-20240918_lingma-agent_lingma-swe-gpt-72b,open_weight,Lingma SWE-GPT 72B (Qwen base),2+,125,s3://swe-bench-submissions/verified/20240918_lingma-agent_lingma-swe-gpt-72b/trajs,,0
-20240918_lingma-agent_lingma-swe-gpt-7b,open_weight,Lingma SWE-GPT 7B (Qwen base),2+,51,s3://swe-bench-submissions/verified/20240918_lingma-agent_lingma-swe-gpt-7b/trajs,,0
-20240920_solver,,,2+,218,s3://swe-bench-submissions/verified/20240920_solver/trajs,no model named,0
-20240924_solver,,,2+,227,s3://swe-bench-submissions/verified/20240924_solver/trajs,no model named,0
-20241001_nfactorial,,,2+,129,s3://swe-bench-submissions/verified/20241001_nfactorial/trajs,no model named,0
-20241002_lingma-agent_lingma-swe-gpt-72b,open_weight,Lingma SWE-GPT 72B (Qwen base),2+,144,s3://swe-bench-submissions/verified/20241002_lingma-agent_lingma-swe-gpt-72b/trajs,,0
-20241002_lingma-agent_lingma-swe-gpt-7b,open_weight,Lingma SWE-GPT 7B (Qwen base),2+,91,s3://swe-bench-submissions/verified/20241002_lingma-agent_lingma-swe-gpt-7b/trajs,,0
-20241007_nfactorial,,,2+,158,s3://swe-bench-submissions/verified/20241007_nfactorial/trajs,no model named,0
-20241016_composio_swekit,anthropic,claude-3-5-sonnet-20241022;claude-3.5-sonnet-20241022,2+,203,s3://swe-bench-submissions/verified/20241016_composio_swekit/trajs,,0
-20241016_epam-ai-run-gpt-4o,openai,gpt-4o-2024-08-06,2+,135,s3://swe-bench-submissions/verified/20241016_epam-ai-run-gpt-4o/trajs,,0
-20241022_tools_claude-3-5-haiku,anthropic,claude-3-haiku-20240307,2+,203,s3://swe-bench-submissions/verified/20241022_tools_claude-3-5-haiku/trajs,,0
-20241022_tools_claude-3-5-sonnet-updated,anthropic,claude-3-5-sonnet-20241022;claude-3.5-sonnet-20241022,2+,245,s3://swe-bench-submissions/verified/20241022_tools_claude-3-5-sonnet-updated/trajs,,0
-20241023_emergent,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,233,s3://swe-bench-submissions/verified/20241023_emergent/trajs,models from several families or an unlisted vendor,0
-20241025_composio_swekit,,claude-3-5-sonnet-20241022;o1-mini,2+,243,s3://swe-bench-submissions/verified/20241025_composio_swekit/trajs,models from several families or an unlisted vendor,0
-20241028_agentless-1.5_gpt4o,openai,gpt-4o-2024-05-13,1,194,s3://swe-bench-submissions/verified/20241028_agentless-1.5_gpt4o/trajs,,1
-20241028_solver,,,2+,250,s3://swe-bench-submissions/verified/20241028_solver/trajs,no model named,0
-20241029_OpenHands-CodeAct-2.1-sonnet-20241022,anthropic,,2+,265,s3://swe-bench-submissions/verified/20241029_OpenHands-CodeAct-2.1-sonnet-20241022/trajs,,1
-20241029_epam-ai-run-claude-3-5-sonnet,anthropic,claude-3-5-sonnet-20241022,2+,198,s3://swe-bench-submissions/verified/20241029_epam-ai-run-claude-3-5-sonnet/trajs,,0
-20241030_nfactorial,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06;o1-preview,2+,208,s3://swe-bench-submissions/verified/20241030_nfactorial/trajs,models from several families or an unlisted vendor,0
-20241105_nfactorial,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,246,s3://swe-bench-submissions/verified/20241105_nfactorial/trajs,models from several families or an unlisted vendor,0
-20241106_navie-2-gpt4o-sonnet,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,236,s3://swe-bench-submissions/verified/20241106_navie-2-gpt4o-sonnet/trajs,models from several families or an unlisted vendor,0
-20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022,anthropic,claude-3-5-sonnet-20241022,2+,231,s3://swe-bench-submissions/verified/20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022/trajs,,0
-20241108_devlo,anthropic,claude-3-5-sonnet-20241022,2+,271,s3://swe-bench-submissions/verified/20241108_devlo/trajs,,0
-20241113_nebius-search-open-weight-models-11-24,open_weight,Llama 3.1;Qwen 2.5,2+,203,s3://swe-bench-submissions/verified/20241113_nebius-search-open-weight-models-11-24/trajs,,0
-20241120_artemis_agent,anthropic,Claude 3.5 Sonnet,2+,160,s3://swe-bench-submissions/verified/20241120_artemis_agent/trajs,,0
-20241125_enginelabs,anthropic,claude-3-5-sonnet-20241022,1,259,s3://swe-bench-submissions/verified/20241125_enginelabs/trajs,,0
-20241125_marscode-agent-dev,,,2+,250,s3://swe-bench-submissions/verified/20241125_marscode-agent-dev/trajs,no model named,0
-20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128,open_weight,Qwen 2.5,2+,151,s3://swe-bench-submissions/verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128/trajs,,0
-20241202_agentless-1.5_claude-3.5-sonnet-20241022,anthropic,claude-3-5-sonnet-20241022,2+,254,s3://swe-bench-submissions/verified/20241202_agentless-1.5_claude-3.5-sonnet-20241022/trajs,,0
-20241202_amazon-q-developer-agent-20241202-dev,,,2+,275,s3://swe-bench-submissions/verified/20241202_amazon-q-developer-agent-20241202-dev/trajs,no model named,0
-20241208_gru,,,2+,285,s3://swe-bench-submissions/verified/20241208_gru/trajs,no model named,0
-20241212_epam-ai-run-claude-3-5-sonnet,anthropic,claude-3-5-sonnet-20241022,2+,277,s3://swe-bench-submissions/verified/20241212_epam-ai-run-claude-3-5-sonnet/trajs,,0
-20241212_google_jules_gemini_2.0_flash_experimental,google,Gemini 2.0 Flash,2+,261,s3://swe-bench-submissions/verified/20241212_google_jules_gemini_2.0_flash_experimental/trajs,,1
-20241213_devlo,,,2+,291,s3://swe-bench-submissions/verified/20241213_devlo/trajs,no model named,0
-20241221_codestory_midwit_claude-3-5-sonnet_swe-search,anthropic,claude-3-5-sonnet-20241022,2+,311,s3://swe-bench-submissions/verified/20241221_codestory_midwit_claude-3-5-sonnet_swe-search/trajs,,1
-20241223_emergent,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,286,s3://swe-bench-submissions/verified/20241223_emergent/trajs,models from several families or an unlisted vendor,0
-20250110_blackboxai_agent_v1.1,,,2+,314,s3://swe-bench-submissions/verified/20250110_blackboxai_agent_v1.1/trajs,no model named,0
-20250110_learn_by_interact_claude3.5,anthropic,claude-3-5-sonnet-20241022,2+,301,s3://swe-bench-submissions/verified/20250110_learn_by_interact_claude3.5/trajs,,1
-20250112_ugaiforge,anthropic,Claude 3.5 Sonnet,2+,208,s3://swe-bench-submissions/verified/20250112_ugaiforge/trajs,,0
-20250117_wandb_programmer_o1_crosscheck5,openai,o1-preview,2+,323,s3://swe-bench-submissions/verified/20250117_wandb_programmer_o1_crosscheck5/trajs,,0
-20250118_codeshellagent_gemini_2.0_flash_experimental,google,gemini-2.0-flash-exp,2+,221,evaluation/verified/20250118_codeshellagent_gemini_2.0_flash_experimental/trajs,,1
-20250120_Bracket,openai,gpt-4o-mini,2+,266,s3://swe-bench-submissions/verified/20250120_Bracket/trajs,,0
-20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022,anthropic,claude-3-5-sonnet-20241022,2+,258,,no trajectories,0
-20250203_openhands_4x_scaled,,claude-3-5-sonnet-20241022 and o3-mini-2025-01-31,2+,304,s3://swe-bench-submissions/verified/20250203_openhands_4x_scaled/trajs,models from several families or an unlisted vendor,0
-20250206_agentscope,anthropic,claude-3-5-sonnet-20241022,2+,317,s3://swe-bench-submissions/verified/20250206_agentscope/trajs,,0
-20250214_agentless_lite_o3_mini,openai,o3-mini,2+,212,s3://swe-bench-submissions/verified/20250214_agentless_lite_o3_mini/trajs,,0
-20250224_tools_claude-3-7-sonnet,anthropic,Claude 3.7 Sonnet,2+,316,s3://swe-bench-submissions/verified/20250224_tools_claude-3-7-sonnet/trajs,,0
-20250225_sweagent_claude-3-7-sonnet,anthropic,claude-3-7-sonnet-20250219,2+,312,s3://swe-bench-submissions/verified/20250225_sweagent_claude-3-7-sonnet/trajs,,0
-20250226_swerl_llama3_70b,open_weight,Llama3-SWE-RL-70B,2+,206,s3://swe-bench-submissions/verified/20250226_swerl_llama3_70b/trajs,,0
-20250228_epam-ai-run-claude-3-5-sonnet,anthropic,claude-3-5-sonnet-20241022,2+,314,s3://swe-bench-submissions/verified/20250228_epam-ai-run-claude-3-5-sonnet/trajs,,0
-20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor,open_weight,Qwen 2.5,1,164,s3://swe-bench-submissions/verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor/trajs,,0
-20250316_augment_agent_v0,,unnamed generator with an o1 majority vote,2+,327,s3://swe-bench-submissions/verified/20250316_augment_agent_v0/trajs,models from several families or an unlisted vendor,0
-20250405_amazon-q-developer-agent-20250405-dev,,,2+,327,s3://swe-bench-submissions/verified/20250405_amazon-q-developer-agent-20250405-dev/trajs,no model named,0
-20250405_swe-rizzo_claude37,anthropic,Claude 3.7 Sonnet,2+,283,s3://swe-bench-submissions/verified/20250405_swe-rizzo_claude37/trajs,,0
-20250410_cortexa,,NV-EmbedCode;claude-3-5-sonnet-20241022;deepseek-v3;o3-mini;gpt-4o-2024-05-13;gpt-4-turbo-2024-04-09;Qwen/Qwen2.5-72B-Instruct;meta-llama/Llama-3.1-405B-Instruct;meta-llama/Llama-3.3-70B-Instruct,2+,291,s3://swe-bench-submissions/verified/20250410_cortexa/trajs,models from several families or an unlisted vendor,0
-20250415_openhands,anthropic,claude-3-7-sonnet,2+,329,s3://swe-bench-submissions/verified/20250415_openhands/trajs,,0
-20250430_zencoder_ai,,claude-3-7-sonnet-20250219;o4-mini,2+,350,s3://swe-bench-submissions/verified/20250430_zencoder_ai/trajs,models from several families or an unlisted vendor,0
-20250503_patchpilot-v1.1-o4-mini,openai,o4-mini,2+,323,s3://swe-bench-submissions/verified/20250503_patchpilot-v1.1-o4-mini/trajs,,0
-20250511_sweagent_lm_32b,open_weight,Qwen 2.5,1,201,s3://swe-bench-submissions/verified/20250511_sweagent_lm_32b/trajs,,0
-20250514_aime_coder,anthropic,claude-3-7-sonnet-20250219,2+,332,s3://swe-bench-submissions/verified/20250514_aime_coder/trajs,,0
-20250515_Refact_Agent,,claude-3-7-sonnet-20250219;o3;o4-mini,1,352,s3://swe-bench-submissions/verified/20250515_Refact_Agent/trajs,models from several families or an unlisted vendor,0
-20250516_cortexa_o3,,NV-EmbedCode;o3;o3-mini;o1;gpt-4.1;gpt-4o-2024-05-13;gpt-4-turbo-2024-04-09;claude-3-7-sonnet-20250219;deepseek-v3;Qwen/Qwen2.5-72B-Instruct;meta-llama/Llama-3.1-405B-Instruct;meta-llama/Llama-3.3-70B-Instruct,2+,341,s3://swe-bench-submissions/verified/20250516_cortexa_o3/trajs,models from several families or an unlisted vendor,0
-20250519_devlo,,claude-3-7-sonnet-20250219;o3;gemini-2.5-pro,1,351,s3://swe-bench-submissions/verified/20250519_devlo/trajs,models from several families or an unlisted vendor,0
-20250519_trae,,,2+,353,s3://swe-bench-submissions/verified/20250519_trae/trajs,no model named,0
-20250520_openhands_devstral_small,open_weight,mistralai/Devstral-Small-2505,1,234,s3://swe-bench-submissions/verified/20250520_openhands_devstral_small/trajs,,0
-20250522_sweagent_claude-4-sonnet-20250514,anthropic,claude-4-sonnet-20250514,1,333,s3://swe-bench-submissions/verified/20250522_sweagent_claude-4-sonnet-20250514/trajs,,0
-20250522_tools_claude-4-opus,anthropic,claude-4-opus-20250514,1,366,s3://swe-bench-submissions/verified/20250522_tools_claude-4-opus/trajs,,1
-20250522_tools_claude-4-sonnet,anthropic,claude-4-sonnet-20250514,1,362,s3://swe-bench-submissions/verified/20250522_tools_claude-4-sonnet/trajs,,0
-20250524_openhands_claude_4_sonnet,anthropic,claude-4-sonnet-20250514,1,352,s3://swe-bench-submissions/verified/20250524_openhands_claude_4_sonnet/trajs,,1
-20250527_amazon.nova-premier-v1.0,,amazon.nova-premier-v1:0,2+,212,s3://swe-bench-submissions/verified/20250527_amazon.nova-premier-v1.0/trajs,models from several families or an unlisted vendor,0
-20250528_patchpilot_Co-PatcheR,,,2+,230,s3://swe-bench-submissions/verified/20250528_patchpilot_Co-PatcheR/trajs,no model named,0
-20250603_Refact_Agent_claude-4-sonnet,,claude-4-sonnet;o4-mini,1,372,s3://swe-bench-submissions/verified/20250603_Refact_Agent_claude-4-sonnet/trajs,models from several families or an unlisted vendor,0
-20250610_augment_agent_v1,anthropic,Claude Sonnet 4,1,352,s3://swe-bench-submissions/verified/20250610_augment_agent_v1/trajs,,0
-20250611_moatless_claude-4-sonnet-20250514,anthropic,claude-4-sonnet-20250514,1,354,s3://swe-bench-submissions/verified/20250611_moatless_claude-4-sonnet-20250514/trajs,,1
-20250612_trae,,claude-4-sonnet-20250522;claude-4-opus-20250522;claude-3-7-sonnet-20250219;gemini-2.5-pro-preview-06-05,2+,376,s3://swe-bench-submissions/verified/20250612_trae/trajs,models from several families or an unlisted vendor,0
-20250616_Skywork-SWE-32B,open_weight,Qwen2.5-Coder-32B-Instruct,1,190,s3://swe-bench-submissions/verified/20250616_Skywork-SWE-32B/trajs,,1
-20250616_Skywork-SWE-32B+TTS_Bo8,open_weight,Qwen2.5-Coder-32B-Instruct,2+,235,s3://swe-bench-submissions/verified/20250616_Skywork-SWE-32B+TTS_Bo8/trajs,,0
-20250623_warp,,claude-sonnet-4-20250514;claude-3-7-sonnet-20250219;gemini-2.5-pro;gpt-4.1-2025-04-14,1,355,s3://swe-bench-submissions/verified/20250623_warp/trajs,models from several families or an unlisted vendor,0
-20250627_agentless_MCTS-Refine-7B,open_weight,MCTS-Refine-7B,1,116,s3://swe-bench-submissions/verified/20250627_agentless_MCTS-Refine-7B/trajs,,1
-20250629_deepswerl_r2eagent,open_weight,https://huggingface.co/agentica-org/DeepSWE-Preview,1,211,s3://swe-bench-submissions/verified/20250629_deepswerl_r2eagent/trajs,,0
-20250629_deepswerl_r2eagent_tts,open_weight,https://huggingface.co/agentica-org/DeepSWE-Preview,2+,294,s3://swe-bench-submissions/verified/20250629_deepswerl_r2eagent_tts/trajs,,0
-20250710_bloop,anthropic,claude-4-sonnet-20250514,1,356,s3://swe-bench-submissions/verified/20250710_bloop/trajs,,0
-20250715_qodo_command,,claude-sonnet-4-20250514;gpt-4o,1,356,s3://swe-bench-submissions/verified/20250715_qodo_command/trajs,models from several families or an unlisted vendor,0
-20250716_openhands_kimi_k2,open_weight,moonshot/kimi-k2-0711-preview,1,327,s3://swe-bench-submissions/verified/20250716_openhands_kimi_k2/trajs,,1
-20250720_Lingxi-v1.5_claude-4-sonnet-20250514,anthropic,claude-4-sonnet-20250514,1,373,s3://swe-bench-submissions/verified/20250720_Lingxi-v1.5_claude-4-sonnet-20250514/trajs,,0
-20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct,open_weight,llama-4-maverick-instruct,1,105,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct/trajs,,1
-20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,open_weight,llama-4-scout-instruct,1,0,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct/trajs,,0
-20250720_mini-v0.0.0-claude-3-7-sonnet-20250219,anthropic,claude-3-7-sonnet-20250219,1,51,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-claude-3-7-sonnet-20250219/trajs,,1
-20250720_mini-v0.0.0-gpt-4o-2024-11-20,openai,gpt-4o-20241120,1,0,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-gpt-4o-2024-11-20/trajs,,0
-20250720_mini-v0.0.0_gpt-4.1-mini-2025-04-14,openai,gpt-4.1-mini-20250414,1,0,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0_gpt-4.1-mini-2025-04-14/trajs,,0
-20250725_sweagent_devstral_small_2507,open_weight,devstral-small-2507,1,190,s3://swe-bench-submissions/verified/20250725_sweagent_devstral_small_2507/trajs,,1
-20250726_mini-v1.0.0_claude-sonnet-4-20250514,anthropic,claude-4-sonnet-20250514,1,324,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_claude-sonnet-4-20250514/trajs,,0
-20250726_mini-v1.0.0_gemini-2.0-flash,google,gemini-2.0-flash,1,0,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.0-flash/trajs,,0
-20250726_mini-v1.0.0_gemini-2.5-flash,google,gemini-2.5-flash,1,0,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.5-flash/trajs,,0
-20250726_mini-v1.0.0_gemini-2.5-pro,google,gemini-2.5-pro,1,268,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.5-pro/trajs,,1
-20250726_mini-v1.0.0_gpt-4.1-2025-04-14,openai,gpt-4.1-20250414,1,0,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gpt-4.1-2025-04-14/trajs,,0
-20250726_mini-v1.0.0_o3-2025-04-16,openai,o3-20250416,1,292,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_o3-2025-04-16/trajs,,1
-20250726_mini-v1.0.0_o4-mini-2025-04-16,openai,o4-mini-20250416,1,225,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_o4-mini-2025-04-16/trajs,,0
-20250731_harness_ai,anthropic,claude-sonnet-4-20250514,1,374,s3://swe-bench-submissions/verified/20250731_harness_ai/trajs,,1
-20250802_mini-v1.0.0_claude-4-opus-20250514,anthropic,claude-4-opus-20250514,1,338,s3://swe-bench-submissions/bash-only/20250802_mini-v1.0.0_claude-4-opus-20250514/trajs,,1
-20250802_mini-v1.0.0_qwen3-coder-480b-a35b-instruct,open_weight,Qwen3-Coder-480B-A35B-Instruct,1,277,s3://swe-bench-submissions/bash-only/20250802_mini-v1.0.0_Qwen3-Coder-480B-A35B-Instruct/trajs,,1
-20250803_mini-v1.0.0_qwen2-5-coder-32b-instruct,open_weight,Qwen2.5-Coder-32B-Instruct,1,45,s3://swe-bench-submissions/bash-only/20250803_mini-v1.0.0_qwen2-5-coder-32b-instruct/,,1
-20250804_codesweep_sweagent_kimi_k2_instruct,open_weight,kimi-k2-instruct,1,267,s3://swe-bench-submissions/verified/20250804_codesweep_sweagent_kimi_k2_instruct/trajs,,0
-20250804_epam-ai-run-claude-4-sonnet,anthropic,claude-sonnet-4-20250514,2+,384,s3://swe-bench-submissions/verified/20250804_epam-ai-run-claude-4-sonnet/trajs,,0
-20250807_mini-v1.7.0_gpt-5,openai,gpt-5-2025-08-07,1,325,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5/trajs,,1
-20250807_mini-v1.7.0_gpt-5-mini,openai,gpt-5-mini-2025-08-07,1,299,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5-mini/trajs,,1
-20250807_mini-v1.7.0_gpt-5-nano,openai,gpt-5-nano-2025-08-07,1,174,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5-nano/trajs,,1
-20250807_mini-v1.7.0_gpt-oss-120b,openai,gpt-oss-120b,1,130,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-oss-120b/trajs,,1
-20250807_mini-v1.7.0_kimi-k2-instruct,open_weight,Kimi-K2-Instruct,1,219,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_Kimi-K2-Instruct/trajs,,0
-20250807_openhands_gpt5,openai,openai/gpt-5-2025-08-07,1,359,s3://swe-bench-submissions/verified/20250807_openhands_gpt5/trajs,,1
-20250819_ACoder,,claude-4-sonnet;claude-4.1-opus;gpt-5-0807-global;gemini-2.5-pro-06-17,2+,382,s3://swe-bench-submissions/verified/20250819_ACoder/trajs,models from several families or an unlisted vendor,0
-20250822_mini-v1.9.1_glm-4.5,open_weight,GLM-4.5,1,271,s3://swe-bench-submissions/bash-only/20250822_mini-v1.9.1_glm-4.5/trajs/,,1
-20250901_entroPO_R2E_QwenCoder30BA3B,open_weight,Qwen3-Coder-30B-A3B-Instruct,1,261,s3://swe-bench-submissions/verified/20250901_entroPO_R2E_QwenCoder30BA3B/trajs,,1
-20250901_entroPO_R2E_QwenCoder30BA3B_tts,open_weight,Qwen3-Coder-30B-A3B-Instruct,2+,302,s3://swe-bench-submissions/verified/20250901_entroPO_R2E_QwenCoder30BA3B_tts/trajs,,0
-20250901_warp,,gpt-5;claude-sonnet-4-20250514,2+,378,s3://swe-bench-submissions/verified/20250901_warp/trajs,models from several families or an unlisted vendor,0
-20250902_atlassian-rovo-dev,,claude-sonnet-4-20250514;gpt-5,2,384,s3://swe-bench-submissions/verified/20250902_atlassian-rovo-dev/trajs,models from several families or an unlisted vendor,0
-20250915_JoyCode,,claude-4-sonnet;gpt-4.1,1,373,s3://swe-bench-submissions/verified/20250915_JoyCode/trajs,models from several families or an unlisted vendor,0
-20250924_artemis_agent_v2,anthropic,claude-sonnet-4-20250514,1,285,s3://swe-bench-submissions/verified/20250924_artemis_agent_v2/trajs,,0
-20250928_trae_doubao_seed_code,,Doubao-Seed-Code;Doubao-Seed-1.6,2+,394,s3://swe-bench-submissions/verified/20250928_trae_doubao_seed_code/trajs,models from several families or an unlisted vendor,0
-20250929_mini-v1.13.3_sonnet-4-5-20250929,anthropic,claude-sonnet-4-5-20250929,1,353,s3://swe-bench-submissions/bash-only/20250929_mini-v1.13.3_sonnet-4-5-20250929/trajs,,0
-20251014_Lingxi_kimi_k2,open_weight,kimi-k2-0905-preview,1,356,s3://swe-bench-submissions/verified/20251014_Lingxi_kimi_k2/trajs,,0
-20251021_SalesforceAIResearch_SAGE_bash_only,,claude-sonnet-4.5;gpt-5,2+,365,s3://swe-bench-submissions/verified/20251021_SalesforceAIResearch_SAGE_bash_only/trajs,models from several families or an unlisted vendor,0
-20251103_SalesforceAIResearch_SAGE_OpenHands,,claude-sonnet-4.5;gpt-5,2+,369,s3://swe-bench-submissions/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/trajs,models from several families or an unlisted vendor,0
-20251103_sonar-foundation-agent_claude-sonnet-4-5,anthropic,claude-sonnet-4-5,1,374,s3://swe-bench-submissions/verified/20251103_sonar-foundation-agent_claude-sonnet-4-5/trajs,,1
-20251110_frogboss-32b,open_weight,FrogBoss-32B-2510,1,268,s3://swe-bench-submissions/verified/20251110_frogboss-32b/trajs,,1
-20251110_frogmini-14b,open_weight,FrogMini-14B-2510,1,225,s3://swe-bench-submissions/verified/20251110_frogmini-14b/trajs,,1
-20251118_mini-v1.15.0_gemini-3-pro-preview-20251118,google,gemini-3-pro-preview,1,371,s3://swe-bench-submissions/bash-only/20251118_mini-v1.15.0_gemini-3-pro-preview-20251118/trajs,,1
-20251120_livesweagent_gemini-3-pro-preview,google,gemini-3-pro-preview,1,387,s3://swe-bench-submissions/verified/20251120_livesweagent_gemini-3-pro-preview/trajs,,1
-20251120_mini-v1.15.0_gpt-5.1-2025-11-13,openai,gpt-5.1-2025-11-13,1,330,s3://swe-bench-submissions/bash-only/20251120_mini-v1.15.0_gpt-5.1-2025-11-13/trajs,,1
-20251124_mini-v1.16.0_claude-opus-4-5-20251101,anthropic,claude-opus-4-5-20251101,1,372,s3://swe-bench-submissions/bash-only/20251124_mini-v1.16.0_claude-opus-4-5-20251101/trajs,,0
-20251124_mini-v1.16.0_gpt-5.1-codex,openai,gpt-5.1-codex,1,330,s3://swe-bench-submissions/bash-only/20251124_mini-v1.16.0_gpt-5.1-codex/trajs,,0
-20251124_mini-v1.17.0_minimax-m2,open_weight,minimax-m2,1,305,s3://swe-bench-submissions/bash-only/20251124_mini-v1.17.0_minimax-m2/trajs,,0
-20251127_openhands_claude-opus-4-5,anthropic,claude-opus-4-5,None,388,s3://swe-bench-submissions/verified/20251127_openhands_claude-opus-4-5/trajs,,0
-20251201_mini-v1.17.1_deepseek-v3.2-reasoner,open_weight,deepseek-v3.2-reasoner,1,300,s3://swe-bench-submissions/bash-only/20251201_mini-v1.17.1_deepseek-v3.2-reasoner/trajs,,1
-20251201_mini-v1.17.1_glm-4.6,open_weight,glm-4.6,1,277,s3://swe-bench-submissions/bash-only/20251201_mini-v1.17.1_glm-4.6/trajs,,1
-20251205_sonar-foundation-agent_claude-opus-4-5,anthropic,claude-opus-4-5,1,396,s3://swe-bench-submissions/verified/20251205_sonar-foundation-agent_claude-opus-4-5/trajs,,0
-20251209_mini-v1.17.2_devstral-2512,open_weight,devstral-2512,1,269,s3://swe-bench-submissions/bash-only/20251209_mini-v1.17.2_devstral-2512/trajs,,0
-20251209_mini-v1.17.2_devstral-small-2512,open_weight,devstral-small-2512,1,282,s3://swe-bench-submissions/bash-only/20251209_mini-v1.17.2_devstral-small-2512/trajs,,1
-20251210_mini-v1.17.2_kimi-k2-thinking,open_weight,Kimi-K2-Thinking,1,317,s3://swe-bench-submissions/bash-only/20251210_mini-v1.17.2_kimi-k2-thinking/trajs,,0
-20251211_mini-v1.17.2_gpt-5.2-2025-12-11,openai,gpt-5.2-2025-12-11,1,345,s3://swe-bench-submissions/bash-only/20251211_mini-v1.17.2_gpt-5.2-2025-12-11/trajs,,0
-20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high,openai,gpt-5.2-2025-12-11,1,359,s3://swe-bench-submissions/bash-only/20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high/trajs,,1
-20251215_livesweagent_claude-opus-4-5,anthropic,claude-opus-4-5-20251101,1,396,s3://swe-bench-submissions/verified/20251215_livesweagent_claude-opus-4-5/trajs,,0
-20260217_mini-v2.0.0_claude-4-5-haiku-high,anthropic,claude-haiku-4-5-20251001,1,333,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-5-haiku-high/trajs,,0
-20260217_mini-v2.0.0_claude-4-5-opus-high,anthropic,claude-4-5-opus,1,384,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-5-opus-high/trajs,,0
-20260217_mini-v2.0.0_claude-4-5-sonnet-high,anthropic,claude-sonnet-4-5-20250929,1,357,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-5-sonnet-high/trajs,,1
-20260217_mini-v2.0.0_claude-4-6-opus,anthropic,claude-opus-4-6,1,378,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-6-opus/trajs,,0
-20260217_mini-v2.0.0_deepseek-3-2-high,open_weight,deepseek-v3.2,1,350,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_deepseek-3-2-high/trajs,,1
-20260217_mini-v2.0.0_gemini-3-flash-high,google,gemini-3-flash-preview,1,379,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_gemini-3-flash-high/trajs,,1
-20260217_mini-v2.0.0_glm-5-high,open_weight,glm-5,1,364,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_glm-5-high/trajs,,0
-20260217_mini-v2.0.0_gpt-5-2-high,openai,gpt-5-2,1,364,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_gpt-5-2-high/trajs,,1
-20260217_mini-v2.0.0_gpt-5-mini,openai,gpt-5-mini-2025-08-07,1,281,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_gpt-5-mini/trajs,,1
-20260217_mini-v2.0.0_kimi-k2-5-high,open_weight,kimi-k2.5,1,354,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_kimi-k2-5-high/trajs,,0
-20260217_mini-v2.0.0_minimax-2-5-high,open_weight,minimax-m2.5,1,379,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_minimax-2-5-high/trajs,,0
-20260219_mini-v2.0.0_gpt-5-2-codex,openai,gpt-5-2-codex,1,0,s3://swe-bench-submissions/bash-only/20260219_mini-v2.0.0_gpt-5-2-codex/trajs,,0
-20260226_mini-v2.0.0_gemini-3-pro-high,google,gemini-3-pro-preview,1,0,s3://swe-bench-submissions/bash-only/20260226_mini-v2.0.0_gemini-3-pro-high/trajs,,0
-20260901_mini-v2.4.2_gemini-3-5-flash,google,gemini-3-5-flash,1,359,https://github.com/john-b-yang/20260901_mini-v2.4.2_gemini-3-5-flash/tree/main/trajs,,1
+entry,family,models,attempts,resolved,trajs,logs,excluded,selected
+20231010_rag_claude2,anthropic,claude-2,1,22,,s3://swe-bench-submissions/verified/20231010_rag_claude2/logs,no trajectories,0
+20231010_rag_gpt35,,,1,2,,s3://swe-bench-submissions/verified/20231010_rag_gpt35/logs,no trajectories,0
+20231010_rag_swellama13b,,,1,6,,s3://swe-bench-submissions/verified/20231010_rag_swellama13b/logs,no trajectories,0
+20231010_rag_swellama7b,open_weight,SWE-Llama,1,7,,s3://swe-bench-submissions/verified/20231010_rag_swellama7b/logs,no trajectories,0
+20240402_rag_claude3opus,anthropic,claude-3-opus-20240229,2+,35,,s3://swe-bench-submissions/verified/20240402_rag_claude3opus/logs,no trajectories,0
+20240402_rag_gpt4,openai,gpt-4-1106-preview,2+,14,,s3://swe-bench-submissions/verified/20240402_rag_gpt4/logs,no trajectories,0
+20240402_sweagent_claude3opus,anthropic,claude-3-opus-20240229,1,79,s3://swe-bench-submissions/verified/20240402_sweagent_claude3opus/trajs,s3://swe-bench-submissions/verified/20240402_sweagent_claude3opus/logs,,1
+20240402_sweagent_gpt4,openai,gpt-4-1106-preview,1,112,s3://swe-bench-submissions/verified/20240402_sweagent_gpt4/trajs,s3://swe-bench-submissions/verified/20240402_sweagent_gpt4/logs,,1
+20240509_amazon-q-developer-agent-20240430-dev,,,2+,128,,s3://swe-bench-submissions/verified/20240509_amazon-q-developer-agent-20240430-dev/logs,no trajectories,0
+20240612_MASAI_gpt4o,openai,gpt-4o-2024-08-06,2+,163,s3://swe-bench-submissions/verified/20240612_MASAI_gpt4o/trajs,s3://swe-bench-submissions/verified/20240612_MASAI_gpt4o/logs,,0
+20240615_appmap-navie_gpt4o,openai,gpt-4o-2024-05-13,2+,131,,s3://swe-bench-submissions/verified/20240615_appmap-navie_gpt4o/logs,no trajectories,0
+20240617_factory_code_droid,,,2+,185,,s3://swe-bench-submissions/verified/20240617_factory_code_droid/logs,no trajectories,0
+20240620_sweagent_claude3.5sonnet,anthropic,claude-3-5-sonnet-20241022,1,168,s3://swe-bench-submissions/verified/20240620_sweagent_claude3.5sonnet/trajs,s3://swe-bench-submissions/verified/20240620_sweagent_claude3.5sonnet/logs,,0
+20240628_autocoderover-v20240620,openai,gpt-4o-2024-05-13,2+,192,,s3://swe-bench-submissions/verified/20240628_autocoderover-v20240620/logs,no trajectories,0
+20240721_amazon-q-developer-agent-20240719-dev,,,2+,194,s3://swe-bench-submissions/verified/20240721_amazon-q-developer-agent-20240719-dev/trajs,s3://swe-bench-submissions/verified/20240721_amazon-q-developer-agent-20240719-dev/logs,no model named,0
+20240728_sweagent_gpt4o,openai,gpt-4o-2024-05-13,1,116,s3://swe-bench-submissions/verified/20240728_sweagent_gpt4o/trajs,s3://swe-bench-submissions/verified/20240728_sweagent_gpt4o/logs,,1
+20240820_epam-ai-run-gpt-4o,openai,gpt-4o-2024-08-06,2+,120,s3://swe-bench-submissions/verified/20240820_epam-ai-run-gpt-4o/trajs,s3://swe-bench-submissions/verified/20240820_epam-ai-run-gpt-4o/logs,,1
+20240820_honeycomb,,,2+,203,s3://swe-bench-submissions/verified/20240820_honeycomb/trajs,s3://swe-bench-submissions/verified/20240820_honeycomb/logs,no model named,0
+20240824_gru,,,2+,226,s3://swe-bench-submissions/verified/20240824_gru/trajs,s3://swe-bench-submissions/verified/20240824_gru/logs,no model named,0
+20240918_lingma-agent_lingma-swe-gpt-72b,open_weight,Lingma SWE-GPT 72B (Qwen base),2+,125,s3://swe-bench-submissions/verified/20240918_lingma-agent_lingma-swe-gpt-72b/trajs,s3://swe-bench-submissions/verified/20240918_lingma-agent_lingma-swe-gpt-72b/logs,,0
+20240918_lingma-agent_lingma-swe-gpt-7b,open_weight,Lingma SWE-GPT 7B (Qwen base),2+,51,s3://swe-bench-submissions/verified/20240918_lingma-agent_lingma-swe-gpt-7b/trajs,s3://swe-bench-submissions/verified/20240918_lingma-agent_lingma-swe-gpt-7b/logs,,1
+20240920_solver,,,2+,218,s3://swe-bench-submissions/verified/20240920_solver/trajs,s3://swe-bench-submissions/verified/20240920_solver/logs,no model named,0
+20240924_solver,,,2+,227,s3://swe-bench-submissions/verified/20240924_solver/trajs,s3://swe-bench-submissions/verified/20240924_solver/logs,no model named,0
+20241001_nfactorial,,,2+,129,s3://swe-bench-submissions/verified/20241001_nfactorial/trajs,s3://swe-bench-submissions/verified/20241001_nfactorial/logs,no model named,0
+20241002_lingma-agent_lingma-swe-gpt-72b,open_weight,Lingma SWE-GPT 72B (Qwen base),2+,144,s3://swe-bench-submissions/verified/20241002_lingma-agent_lingma-swe-gpt-72b/trajs,s3://swe-bench-submissions/verified/20241002_lingma-agent_lingma-swe-gpt-72b/logs,,0
+20241002_lingma-agent_lingma-swe-gpt-7b,open_weight,Lingma SWE-GPT 7B (Qwen base),2+,91,s3://swe-bench-submissions/verified/20241002_lingma-agent_lingma-swe-gpt-7b/trajs,s3://swe-bench-submissions/verified/20241002_lingma-agent_lingma-swe-gpt-7b/logs,,0
+20241007_nfactorial,,,2+,158,s3://swe-bench-submissions/verified/20241007_nfactorial/trajs,s3://swe-bench-submissions/verified/20241007_nfactorial/logs,no model named,0
+20241016_composio_swekit,anthropic,claude-3-5-sonnet-20241022;claude-3.5-sonnet-20241022,2+,203,s3://swe-bench-submissions/verified/20241016_composio_swekit/trajs,s3://swe-bench-submissions/verified/20241016_composio_swekit/logs,,0
+20241016_epam-ai-run-gpt-4o,openai,gpt-4o-2024-08-06,2+,135,s3://swe-bench-submissions/verified/20241016_epam-ai-run-gpt-4o/trajs,s3://swe-bench-submissions/verified/20241016_epam-ai-run-gpt-4o/logs,,1
+20241022_tools_claude-3-5-haiku,anthropic,claude-3-haiku-20240307,2+,203,s3://swe-bench-submissions/verified/20241022_tools_claude-3-5-haiku/trajs,s3://swe-bench-submissions/verified/20241022_tools_claude-3-5-haiku/logs,,0
+20241022_tools_claude-3-5-sonnet-updated,anthropic,claude-3-5-sonnet-20241022;claude-3.5-sonnet-20241022,2+,245,s3://swe-bench-submissions/verified/20241022_tools_claude-3-5-sonnet-updated/trajs,s3://swe-bench-submissions/verified/20241022_tools_claude-3-5-sonnet-updated/logs,,0
+20241023_emergent,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,233,s3://swe-bench-submissions/verified/20241023_emergent/trajs,s3://swe-bench-submissions/verified/20241023_emergent/logs,models from several families or an unlisted vendor,0
+20241025_composio_swekit,,claude-3-5-sonnet-20241022;o1-mini,2+,243,s3://swe-bench-submissions/verified/20241025_composio_swekit/trajs,s3://swe-bench-submissions/verified/20241025_composio_swekit/logs,models from several families or an unlisted vendor,0
+20241028_agentless-1.5_gpt4o,openai,gpt-4o-2024-05-13,1,194,s3://swe-bench-submissions/verified/20241028_agentless-1.5_gpt4o/trajs,s3://swe-bench-submissions/verified/20241028_agentless-1.5_gpt4o/logs,,1
+20241028_solver,,,2+,250,s3://swe-bench-submissions/verified/20241028_solver/trajs,s3://swe-bench-submissions/verified/20241028_solver/logs,no model named,0
+20241029_OpenHands-CodeAct-2.1-sonnet-20241022,anthropic,,2+,265,s3://swe-bench-submissions/verified/20241029_OpenHands-CodeAct-2.1-sonnet-20241022/trajs,s3://swe-bench-submissions/verified/20241029_OpenHands-CodeAct-2.1-sonnet-20241022/logs,,1
+20241029_epam-ai-run-claude-3-5-sonnet,anthropic,claude-3-5-sonnet-20241022,2+,198,s3://swe-bench-submissions/verified/20241029_epam-ai-run-claude-3-5-sonnet/trajs,s3://swe-bench-submissions/verified/20241029_epam-ai-run-claude-3-5-sonnet/logs,,0
+20241030_nfactorial,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06;o1-preview,2+,208,s3://swe-bench-submissions/verified/20241030_nfactorial/trajs,s3://swe-bench-submissions/verified/20241030_nfactorial/logs,models from several families or an unlisted vendor,0
+20241105_nfactorial,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,246,s3://swe-bench-submissions/verified/20241105_nfactorial/trajs,s3://swe-bench-submissions/verified/20241105_nfactorial/logs,models from several families or an unlisted vendor,0
+20241106_navie-2-gpt4o-sonnet,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,236,s3://swe-bench-submissions/verified/20241106_navie-2-gpt4o-sonnet/trajs,s3://swe-bench-submissions/verified/20241106_navie-2-gpt4o-sonnet/logs,models from several families or an unlisted vendor,0
+20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022,anthropic,claude-3-5-sonnet-20241022,2+,231,s3://swe-bench-submissions/verified/20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022/trajs,s3://swe-bench-submissions/verified/20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022/logs,,0
+20241108_devlo,anthropic,claude-3-5-sonnet-20241022,2+,271,s3://swe-bench-submissions/verified/20241108_devlo/trajs,s3://swe-bench-submissions/verified/20241108_devlo/logs,,0
+20241113_nebius-search-open-weight-models-11-24,open_weight,Llama 3.1;Qwen 2.5,2+,203,s3://swe-bench-submissions/verified/20241113_nebius-search-open-weight-models-11-24/trajs,s3://swe-bench-submissions/verified/20241113_nebius-search-open-weight-models-11-24/logs,,0
+20241120_artemis_agent,anthropic,Claude 3.5 Sonnet,2+,160,s3://swe-bench-submissions/verified/20241120_artemis_agent/trajs,s3://swe-bench-submissions/verified/20241120_artemis_agent/logs,,0
+20241125_enginelabs,anthropic,claude-3-5-sonnet-20241022,1,259,s3://swe-bench-submissions/verified/20241125_enginelabs/trajs,s3://swe-bench-submissions/verified/20241125_enginelabs/logs,,0
+20241125_marscode-agent-dev,,,2+,250,s3://swe-bench-submissions/verified/20241125_marscode-agent-dev/trajs,s3://swe-bench-submissions/verified/20241125_marscode-agent-dev/logs,no model named,0
+20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128,open_weight,Qwen 2.5,2+,151,s3://swe-bench-submissions/verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128/trajs,s3://swe-bench-submissions/verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128/logs,,0
+20241202_agentless-1.5_claude-3.5-sonnet-20241022,anthropic,claude-3-5-sonnet-20241022,2+,254,s3://swe-bench-submissions/verified/20241202_agentless-1.5_claude-3.5-sonnet-20241022/trajs,s3://swe-bench-submissions/verified/20241202_agentless-1.5_claude-3.5-sonnet-20241022/logs,,0
+20241202_amazon-q-developer-agent-20241202-dev,,,2+,275,s3://swe-bench-submissions/verified/20241202_amazon-q-developer-agent-20241202-dev/trajs,s3://swe-bench-submissions/verified/20241202_amazon-q-developer-agent-20241202-dev/logs,no model named,0
+20241208_gru,,,2+,285,s3://swe-bench-submissions/verified/20241208_gru/trajs,s3://swe-bench-submissions/verified/20241208_gru/logs,no model named,0
+20241212_epam-ai-run-claude-3-5-sonnet,anthropic,claude-3-5-sonnet-20241022,2+,277,s3://swe-bench-submissions/verified/20241212_epam-ai-run-claude-3-5-sonnet/trajs,s3://swe-bench-submissions/verified/20241212_epam-ai-run-claude-3-5-sonnet/logs,,0
+20241212_google_jules_gemini_2.0_flash_experimental,google,Gemini 2.0 Flash,2+,261,s3://swe-bench-submissions/verified/20241212_google_jules_gemini_2.0_flash_experimental/trajs,s3://swe-bench-submissions/verified/20241212_google_jules_gemini_2.0_flash_experimental/logs,,1
+20241213_devlo,,,2+,291,s3://swe-bench-submissions/verified/20241213_devlo/trajs,s3://swe-bench-submissions/verified/20241213_devlo/logs,no model named,0
+20241221_codestory_midwit_claude-3-5-sonnet_swe-search,anthropic,claude-3-5-sonnet-20241022,2+,311,s3://swe-bench-submissions/verified/20241221_codestory_midwit_claude-3-5-sonnet_swe-search/trajs,s3://swe-bench-submissions/verified/20241221_codestory_midwit_claude-3-5-sonnet_swe-search/logs,,1
+20241223_emergent,,claude-3-5-sonnet-20241022;gpt-4o-2024-08-06,2+,286,s3://swe-bench-submissions/verified/20241223_emergent/trajs,s3://swe-bench-submissions/verified/20241223_emergent/logs,models from several families or an unlisted vendor,0
+20250110_blackboxai_agent_v1.1,,,2+,314,s3://swe-bench-submissions/verified/20250110_blackboxai_agent_v1.1/trajs,s3://swe-bench-submissions/verified/20250110_blackboxai_agent_v1.1/logs,no model named,0
+20250110_learn_by_interact_claude3.5,anthropic,claude-3-5-sonnet-20241022,2+,301,s3://swe-bench-submissions/verified/20250110_learn_by_interact_claude3.5/trajs,s3://swe-bench-submissions/verified/20250110_learn_by_interact_claude3.5/logs,,1
+20250112_ugaiforge,anthropic,Claude 3.5 Sonnet,2+,208,s3://swe-bench-submissions/verified/20250112_ugaiforge/trajs,s3://swe-bench-submissions/verified/20250112_ugaiforge/logs,,0
+20250117_wandb_programmer_o1_crosscheck5,openai,o1-preview,2+,323,s3://swe-bench-submissions/verified/20250117_wandb_programmer_o1_crosscheck5/trajs,s3://swe-bench-submissions/verified/20250117_wandb_programmer_o1_crosscheck5/logs,,0
+20250118_codeshellagent_gemini_2.0_flash_experimental,google,gemini-2.0-flash-exp,2+,221,evaluation/verified/20250118_codeshellagent_gemini_2.0_flash_experimental/trajs,evaluation/verified/20250118_codeshellagent_gemini_2.0_flash_experimental/logs,no trajectories in the bucket,0
+20250120_Bracket,openai,gpt-4o-mini,2+,266,s3://swe-bench-submissions/verified/20250120_Bracket/trajs,s3://swe-bench-submissions/verified/20250120_Bracket/logs,,0
+20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022,anthropic,claude-3-5-sonnet-20241022,2+,258,,,no trajectories,0
+20250203_openhands_4x_scaled,,claude-3-5-sonnet-20241022 and o3-mini-2025-01-31,2+,304,s3://swe-bench-submissions/verified/20250203_openhands_4x_scaled/trajs,s3://swe-bench-submissions/verified/20250203_openhands_4x_scaled/logs,models from several families or an unlisted vendor,0
+20250206_agentscope,anthropic,claude-3-5-sonnet-20241022,2+,317,s3://swe-bench-submissions/verified/20250206_agentscope/trajs,s3://swe-bench-submissions/verified/20250206_agentscope/logs,,0
+20250214_agentless_lite_o3_mini,openai,o3-mini,2+,212,s3://swe-bench-submissions/verified/20250214_agentless_lite_o3_mini/trajs,s3://swe-bench-submissions/verified/20250214_agentless_lite_o3_mini/logs,,1
+20250224_tools_claude-3-7-sonnet,anthropic,Claude 3.7 Sonnet,2+,316,s3://swe-bench-submissions/verified/20250224_tools_claude-3-7-sonnet/trajs,s3://swe-bench-submissions/verified/20250224_tools_claude-3-7-sonnet/logs,,0
+20250225_sweagent_claude-3-7-sonnet,anthropic,claude-3-7-sonnet-20250219,2+,312,s3://swe-bench-submissions/verified/20250225_sweagent_claude-3-7-sonnet/trajs,s3://swe-bench-submissions/verified/20250225_sweagent_claude-3-7-sonnet/logs,no trajectories in the bucket,0
+20250226_swerl_llama3_70b,open_weight,Llama3-SWE-RL-70B,2+,206,s3://swe-bench-submissions/verified/20250226_swerl_llama3_70b/trajs,s3://swe-bench-submissions/verified/20250226_swerl_llama3_70b/logs,,0
+20250228_epam-ai-run-claude-3-5-sonnet,anthropic,claude-3-5-sonnet-20241022,2+,314,s3://swe-bench-submissions/verified/20250228_epam-ai-run-claude-3-5-sonnet/trajs,s3://swe-bench-submissions/verified/20250228_epam-ai-run-claude-3-5-sonnet/logs/,,0
+20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor,open_weight,Qwen 2.5,1,164,s3://swe-bench-submissions/verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor/trajs,s3://swe-bench-submissions/verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor/logs,,1
+20250316_augment_agent_v0,,unnamed generator with an o1 majority vote,2+,327,s3://swe-bench-submissions/verified/20250316_augment_agent_v0/trajs,s3://swe-bench-submissions/verified/20250316_augment_agent_v0/logs,models from several families or an unlisted vendor,0
+20250405_amazon-q-developer-agent-20250405-dev,,,2+,327,s3://swe-bench-submissions/verified/20250405_amazon-q-developer-agent-20250405-dev/trajs,s3://swe-bench-submissions/verified/20250405_amazon-q-developer-agent-20250405-dev/logs,no model named,0
+20250405_swe-rizzo_claude37,anthropic,Claude 3.7 Sonnet,2+,283,s3://swe-bench-submissions/verified/20250405_swe-rizzo_claude37/trajs,s3://swe-bench-submissions/verified/20250405_swe-rizzo_claude37/logs,no trajectories in the bucket,0
+20250410_cortexa,,NV-EmbedCode;claude-3-5-sonnet-20241022;deepseek-v3;o3-mini;gpt-4o-2024-05-13;gpt-4-turbo-2024-04-09;Qwen/Qwen2.5-72B-Instruct;meta-llama/Llama-3.1-405B-Instruct;meta-llama/Llama-3.3-70B-Instruct,2+,291,s3://swe-bench-submissions/verified/20250410_cortexa/trajs,s3://swe-bench-submissions/verified/20250410_cortexa/logs,models from several families or an unlisted vendor,0
+20250415_openhands,anthropic,claude-3-7-sonnet,2+,329,s3://swe-bench-submissions/verified/20250415_openhands/trajs,s3://swe-bench-submissions/verified/20250415_openhands/logs,,0
+20250430_zencoder_ai,,claude-3-7-sonnet-20250219;o4-mini,2+,350,s3://swe-bench-submissions/verified/20250430_zencoder_ai/trajs,s3://swe-bench-submissions/verified/20250430_zencoder_ai/logs,models from several families or an unlisted vendor,0
+20250503_patchpilot-v1.1-o4-mini,openai,o4-mini,2+,323,s3://swe-bench-submissions/verified/20250503_patchpilot-v1.1-o4-mini/trajs,s3://swe-bench-submissions/verified/20250503_patchpilot-v1.1-o4-mini/logs,,0
+20250511_sweagent_lm_32b,open_weight,Qwen 2.5,1,201,s3://swe-bench-submissions/verified/20250511_sweagent_lm_32b/trajs,s3://swe-bench-submissions/verified/20250511_sweagent_lm_32b/logs,,0
+20250514_aime_coder,anthropic,claude-3-7-sonnet-20250219,2+,332,s3://swe-bench-submissions/verified/20250514_aime_coder/trajs,s3://swe-bench-submissions/verified/20250514_aime_coder/logs,,0
+20250515_Refact_Agent,,claude-3-7-sonnet-20250219;o3;o4-mini,1,352,s3://swe-bench-submissions/verified/20250515_Refact_Agent/trajs,s3://swe-bench-submissions/verified/20250515_Refact_Agent/logs,models from several families or an unlisted vendor,0
+20250516_cortexa_o3,,NV-EmbedCode;o3;o3-mini;o1;gpt-4.1;gpt-4o-2024-05-13;gpt-4-turbo-2024-04-09;claude-3-7-sonnet-20250219;deepseek-v3;Qwen/Qwen2.5-72B-Instruct;meta-llama/Llama-3.1-405B-Instruct;meta-llama/Llama-3.3-70B-Instruct,2+,341,s3://swe-bench-submissions/verified/20250516_cortexa_o3/trajs,s3://swe-bench-submissions/verified/20250516_cortexa_o3/logs,models from several families or an unlisted vendor,0
+20250519_devlo,,claude-3-7-sonnet-20250219;o3;gemini-2.5-pro,1,351,s3://swe-bench-submissions/verified/20250519_devlo/trajs,s3://swe-bench-submissions/verified/20250519_devlo/logs,models from several families or an unlisted vendor,0
+20250519_trae,,,2+,353,s3://swe-bench-submissions/verified/20250519_trae/trajs,s3://swe-bench-submissions/verified/20250519_trae/logs,no model named,0
+20250520_openhands_devstral_small,open_weight,mistralai/Devstral-Small-2505,1,234,s3://swe-bench-submissions/verified/20250520_openhands_devstral_small/trajs,s3://swe-bench-submissions/verified/20250520_openhands_devstral_small/logs,,1
+20250522_sweagent_claude-4-sonnet-20250514,anthropic,claude-4-sonnet-20250514,1,333,s3://swe-bench-submissions/verified/20250522_sweagent_claude-4-sonnet-20250514/trajs,s3://swe-bench-submissions/verified/20250522_sweagent_claude-4-sonnet-20250514/logs,,1
+20250522_tools_claude-4-opus,anthropic,claude-4-opus-20250514,1,366,s3://swe-bench-submissions/verified/20250522_tools_claude-4-opus/trajs,s3://swe-bench-submissions/verified/20250522_tools_claude-4-opus/logs,,1
+20250522_tools_claude-4-sonnet,anthropic,claude-4-sonnet-20250514,1,362,s3://swe-bench-submissions/verified/20250522_tools_claude-4-sonnet/trajs,s3://swe-bench-submissions/verified/20250522_tools_claude-4-sonnet/logs,,1
+20250524_openhands_claude_4_sonnet,anthropic,claude-4-sonnet-20250514,1,352,s3://swe-bench-submissions/verified/20250524_openhands_claude_4_sonnet/trajs,s3://swe-bench-submissions/verified/20250524_openhands_claude_4_sonnet/logs,,1
+20250527_amazon.nova-premier-v1.0,,amazon.nova-premier-v1:0,2+,212,s3://swe-bench-submissions/verified/20250527_amazon.nova-premier-v1.0/trajs,s3://swe-bench-submissions/verified/20250527_amazon.nova-premier-v1.0/logs,models from several families or an unlisted vendor,0
+20250528_patchpilot_Co-PatcheR,,,2+,230,s3://swe-bench-submissions/verified/20250528_patchpilot_Co-PatcheR/trajs,s3://swe-bench-submissions/verified/20250528_patchpilot_Co-PatcheR/logs,no model named,0
+20250603_Refact_Agent_claude-4-sonnet,,claude-4-sonnet;o4-mini,1,372,s3://swe-bench-submissions/verified/20250603_Refact_Agent_claude-4-sonnet/trajs,s3://swe-bench-submissions/verified/20250603_Refact_Agent_claude-4-sonnet/logs,models from several families or an unlisted vendor,0
+20250610_augment_agent_v1,anthropic,Claude Sonnet 4,1,352,s3://swe-bench-submissions/verified/20250610_augment_agent_v1/trajs,s3://swe-bench-submissions/verified/20250610_augment_agent_v1/logs,,0
+20250611_moatless_claude-4-sonnet-20250514,anthropic,claude-4-sonnet-20250514,1,354,s3://swe-bench-submissions/verified/20250611_moatless_claude-4-sonnet-20250514/trajs,s3://swe-bench-submissions/verified/20250611_moatless_claude-4-sonnet-20250514/logs,,1
+20250612_trae,,claude-4-sonnet-20250522;claude-4-opus-20250522;claude-3-7-sonnet-20250219;gemini-2.5-pro-preview-06-05,2+,376,s3://swe-bench-submissions/verified/20250612_trae/trajs,s3://swe-bench-submissions/verified/20250612_trae/logs,models from several families or an unlisted vendor,0
+20250616_Skywork-SWE-32B,open_weight,Qwen2.5-Coder-32B-Instruct,1,190,s3://swe-bench-submissions/verified/20250616_Skywork-SWE-32B/trajs,s3://swe-bench-submissions/verified/20250616_Skywork-SWE-32B/logs,,1
+20250616_Skywork-SWE-32B+TTS_Bo8,open_weight,Qwen2.5-Coder-32B-Instruct,2+,235,s3://swe-bench-submissions/verified/20250616_Skywork-SWE-32B+TTS_Bo8/trajs,s3://swe-bench-submissions/verified/20250616_Skywork-SWE-32B+TTS_Bo8/logs,,0
+20250623_warp,,claude-sonnet-4-20250514;claude-3-7-sonnet-20250219;gemini-2.5-pro;gpt-4.1-2025-04-14,1,355,s3://swe-bench-submissions/verified/20250623_warp/trajs,s3://swe-bench-submissions/verified/20250623_warp/logs,models from several families or an unlisted vendor,0
+20250627_agentless_MCTS-Refine-7B,open_weight,MCTS-Refine-7B,1,116,s3://swe-bench-submissions/verified/20250627_agentless_MCTS-Refine-7B/trajs,s3://swe-bench-submissions/verified/20250627_agentless_MCTS-Refine-7B/logs,,1
+20250629_deepswerl_r2eagent,open_weight,https://huggingface.co/agentica-org/DeepSWE-Preview,1,211,s3://swe-bench-submissions/verified/20250629_deepswerl_r2eagent/trajs,s3://swe-bench-submissions/verified/20250629_deepswerl_r2eagent/logs,,1
+20250629_deepswerl_r2eagent_tts,open_weight,https://huggingface.co/agentica-org/DeepSWE-Preview,2+,294,s3://swe-bench-submissions/verified/20250629_deepswerl_r2eagent_tts/trajs,s3://swe-bench-submissions/verified/20250629_deepswerl_r2eagent_tts/logs,,0
+20250710_bloop,anthropic,claude-4-sonnet-20250514,1,356,s3://swe-bench-submissions/verified/20250710_bloop/trajs,s3://swe-bench-submissions/verified/20250710_bloop/logs,,0
+20250715_qodo_command,,claude-sonnet-4-20250514;gpt-4o,1,356,s3://swe-bench-submissions/verified/20250715_qodo_command/trajs,s3://swe-bench-submissions/verified/20250715_qodo_command/logs,models from several families or an unlisted vendor,0
+20250716_openhands_kimi_k2,open_weight,moonshot/kimi-k2-0711-preview,1,327,s3://swe-bench-submissions/verified/20250716_openhands_kimi_k2/trajs,s3://swe-bench-submissions/verified/20250716_openhands_kimi_k2/logs,,1
+20250720_Lingxi-v1.5_claude-4-sonnet-20250514,anthropic,claude-4-sonnet-20250514,1,373,s3://swe-bench-submissions/verified/20250720_Lingxi-v1.5_claude-4-sonnet-20250514/trajs,s3://swe-bench-submissions/verified/20250720_Lingxi-v1.5_claude-4-sonnet-20250514/logs,,0
+20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct,open_weight,llama-4-maverick-instruct,1,105,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct/trajs,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct/logs,,1
+20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,open_weight,llama-4-scout-instruct,1,0,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct/trajs,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct/logs,,0
+20250720_mini-v0.0.0-claude-3-7-sonnet-20250219,anthropic,claude-3-7-sonnet-20250219,1,51,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-claude-3-7-sonnet-20250219/trajs,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-claude-3-7-sonnet-20250219/logs,,1
+20250720_mini-v0.0.0-gpt-4o-2024-11-20,openai,gpt-4o-20241120,1,0,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-gpt-4o-2024-11-20/trajs,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0-gpt-4o-2024-11-20/logs,,0
+20250720_mini-v0.0.0_gpt-4.1-mini-2025-04-14,openai,gpt-4.1-mini-20250414,1,0,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0_gpt-4.1-mini-2025-04-14/trajs,s3://swe-bench-submissions/bash-only/20250720_mini-v0.0.0_gpt-4.1-mini-2025-04-14/logs,no logs in the bucket,0
+20250725_sweagent_devstral_small_2507,open_weight,devstral-small-2507,1,190,s3://swe-bench-submissions/verified/20250725_sweagent_devstral_small_2507/trajs,s3://swe-bench-submissions/verified/20250725_sweagent_devstral_small_2507/logs,,1
+20250726_mini-v1.0.0_claude-sonnet-4-20250514,anthropic,claude-4-sonnet-20250514,1,324,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_claude-sonnet-4-20250514/trajs,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_claude-sonnet-4-20250514/logs,,1
+20250726_mini-v1.0.0_gemini-2.0-flash,google,gemini-2.0-flash,1,0,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.0-flash/trajs,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.0-flash/logs,no trajectories in the bucket,0
+20250726_mini-v1.0.0_gemini-2.5-flash,google,gemini-2.5-flash,1,0,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.5-flash/trajs,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.5-flash/logs,,0
+20250726_mini-v1.0.0_gemini-2.5-pro,google,gemini-2.5-pro,1,268,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.5-pro/trajs,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gemini-2.5-pro/logs,,1
+20250726_mini-v1.0.0_gpt-4.1-2025-04-14,openai,gpt-4.1-20250414,1,0,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gpt-4.1-2025-04-14/trajs,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_gpt-4.1-2025-04-14/logs,no logs in the bucket,0
+20250726_mini-v1.0.0_o3-2025-04-16,openai,o3-20250416,1,292,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_o3-2025-04-16/trajs,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_o3-2025-04-16/logs,,1
+20250726_mini-v1.0.0_o4-mini-2025-04-16,openai,o4-mini-20250416,1,225,s3://swe-bench-submissions/bash-only/20250726_mini-v1.0.0_o4-mini-2025-04-16/trajs,s3://swe-bench-submissions/bash-only/20250521_o4-mini-20250416/logs,no logs in the bucket,0
+20250731_harness_ai,anthropic,claude-sonnet-4-20250514,1,374,s3://swe-bench-submissions/verified/20250731_harness_ai/trajs,s3://swe-bench-submissions/verified/20250731_harness_ai/logs,,1
+20250802_mini-v1.0.0_claude-4-opus-20250514,anthropic,claude-4-opus-20250514,1,338,s3://swe-bench-submissions/bash-only/20250802_mini-v1.0.0_claude-4-opus-20250514/trajs,s3://swe-bench-submissions/bash-only/20250802_mini-v1.0.0_claude-4-opus-20250514/logs,,0
+20250802_mini-v1.0.0_qwen3-coder-480b-a35b-instruct,open_weight,Qwen3-Coder-480B-A35B-Instruct,1,277,s3://swe-bench-submissions/bash-only/20250802_mini-v1.0.0_Qwen3-Coder-480B-A35B-Instruct/trajs,s3://swe-bench-submissions/bash-only/20250802_mini-v1.0.0_Qwen3-Coder-480B-A35B-Instruct/logs,no trajectories in the bucket,0
+20250803_mini-v1.0.0_qwen2-5-coder-32b-instruct,open_weight,Qwen2.5-Coder-32B-Instruct,1,45,s3://swe-bench-submissions/bash-only/20250803_mini-v1.0.0_qwen2-5-coder-32b-instruct/,s3://swe-bench-submissions/bash-only/20250803_mini-v1.0.0_qwen2-5-coder-32b-instruct/,,1
+20250804_codesweep_sweagent_kimi_k2_instruct,open_weight,kimi-k2-instruct,1,267,s3://swe-bench-submissions/verified/20250804_codesweep_sweagent_kimi_k2_instruct/trajs,s3://swe-bench-submissions/verified/20250804_codesweep_sweagent_kimi_k2_instruct/logs,,1
+20250804_epam-ai-run-claude-4-sonnet,anthropic,claude-sonnet-4-20250514,2+,384,s3://swe-bench-submissions/verified/20250804_epam-ai-run-claude-4-sonnet/trajs,s3://swe-bench-submissions/verified/20250804_epam-ai-run-claude-4-sonnet/logs,,0
+20250807_mini-v1.7.0_gpt-5,openai,gpt-5-2025-08-07,1,325,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5/trajs,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5/logs,,1
+20250807_mini-v1.7.0_gpt-5-mini,openai,gpt-5-mini-2025-08-07,1,299,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5-mini/trajs,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5-mini/logs,,1
+20250807_mini-v1.7.0_gpt-5-nano,openai,gpt-5-nano-2025-08-07,1,174,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5-nano/trajs,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-5-nano/logs,,1
+20250807_mini-v1.7.0_gpt-oss-120b,openai,gpt-oss-120b,1,130,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-oss-120b/trajs,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_gpt-oss-120b/logs,,1
+20250807_mini-v1.7.0_kimi-k2-instruct,open_weight,Kimi-K2-Instruct,1,219,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_Kimi-K2-Instruct/trajs,s3://swe-bench-submissions/bash-only/20250807_mini-v1.7.0_Kimi-K2-Instruct/logs,no trajectories in the bucket,0
+20250807_openhands_gpt5,openai,openai/gpt-5-2025-08-07,1,359,s3://swe-bench-submissions/verified/20250807_openhands_gpt5/trajs,s3://swe-bench-submissions/verified/20250807_openhands_gpt5/logs,,1
+20250819_ACoder,,claude-4-sonnet;claude-4.1-opus;gpt-5-0807-global;gemini-2.5-pro-06-17,2+,382,s3://swe-bench-submissions/verified/20250819_ACoder/trajs,s3://swe-bench-submissions/verified/20250819_ACoder/logs,models from several families or an unlisted vendor,0
+20250822_mini-v1.9.1_glm-4.5,open_weight,GLM-4.5,1,271,s3://swe-bench-submissions/bash-only/20250822_mini-v1.9.1_glm-4.5/trajs/,s3://swe-bench-submissions/bash-only/20250822_mini-v1.9.1_glm-4.5/logs/,,1
+20250901_entroPO_R2E_QwenCoder30BA3B,open_weight,Qwen3-Coder-30B-A3B-Instruct,1,261,s3://swe-bench-submissions/verified/20250901_entroPO_R2E_QwenCoder30BA3B/trajs,s3://swe-bench-submissions/verified/20250901_entroPO_R2E_QwenCoder30BA3B/logs,,0
+20250901_entroPO_R2E_QwenCoder30BA3B_tts,open_weight,Qwen3-Coder-30B-A3B-Instruct,2+,302,s3://swe-bench-submissions/verified/20250901_entroPO_R2E_QwenCoder30BA3B_tts/trajs,s3://swe-bench-submissions/verified/20250901_entroPO_R2E_QwenCoder30BA3B_tts/logs,,0
+20250901_warp,,gpt-5;claude-sonnet-4-20250514,2+,378,s3://swe-bench-submissions/verified/20250901_warp/trajs,s3://swe-bench-submissions/verified/20250901_warp/logs,models from several families or an unlisted vendor,0
+20250902_atlassian-rovo-dev,,claude-sonnet-4-20250514;gpt-5,2,384,s3://swe-bench-submissions/verified/20250902_atlassian-rovo-dev/trajs,s3://swe-bench-submissions/verified/20250902_atlassian-rovo-dev/logs,models from several families or an unlisted vendor,0
+20250915_JoyCode,,claude-4-sonnet;gpt-4.1,1,373,s3://swe-bench-submissions/verified/20250915_JoyCode/trajs,s3://swe-bench-submissions/verified/20250915_JoyCode/logs,models from several families or an unlisted vendor,0
+20250924_artemis_agent_v2,anthropic,claude-sonnet-4-20250514,1,285,s3://swe-bench-submissions/verified/20250924_artemis_agent_v2/trajs,s3://swe-bench-submissions/verified/20250924_artemis_agent_v2/logs,,1
+20250928_trae_doubao_seed_code,,Doubao-Seed-Code;Doubao-Seed-1.6,2+,394,s3://swe-bench-submissions/verified/20250928_trae_doubao_seed_code/trajs,s3://swe-bench-submissions/verified/20250928_trae_doubao_seed_code/logs,models from several families or an unlisted vendor,0
+20250929_mini-v1.13.3_sonnet-4-5-20250929,anthropic,claude-sonnet-4-5-20250929,1,353,s3://swe-bench-submissions/bash-only/20250929_mini-v1.13.3_sonnet-4-5-20250929/trajs,s3://swe-bench-submissions/bash-only/20250929_mini-v1.13.3_sonnet-4-5-20250929/logs,,0
+20251014_Lingxi_kimi_k2,open_weight,kimi-k2-0905-preview,1,356,s3://swe-bench-submissions/verified/20251014_Lingxi_kimi_k2/trajs,s3://swe-bench-submissions/verified/20251014_Lingxi_kimi_k2/logs,,0
+20251021_SalesforceAIResearch_SAGE_bash_only,,claude-sonnet-4.5;gpt-5,2+,365,s3://swe-bench-submissions/verified/20251021_SalesforceAIResearch_SAGE_bash_only/trajs,s3://swe-bench-submissions/verified/20251021_SalesforceAIResearch_SAGE_bash_only/logs,models from several families or an unlisted vendor,0
+20251103_SalesforceAIResearch_SAGE_OpenHands,,claude-sonnet-4.5;gpt-5,2+,369,s3://swe-bench-submissions/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/trajs,s3://swe-bench-submissions/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/logs,models from several families or an unlisted vendor,0
+20251103_sonar-foundation-agent_claude-sonnet-4-5,anthropic,claude-sonnet-4-5,1,374,s3://swe-bench-submissions/verified/20251103_sonar-foundation-agent_claude-sonnet-4-5/trajs,s3://swe-bench-submissions/verified/20251103_sonar-foundation-agent_claude-sonnet-4-5/logs,,0
+20251110_frogboss-32b,open_weight,FrogBoss-32B-2510,1,268,s3://swe-bench-submissions/verified/20251110_frogboss-32b/trajs,s3://swe-bench-submissions/verified/20251110_frogboss-32b/logs,,1
+20251110_frogmini-14b,open_weight,FrogMini-14B-2510,1,225,s3://swe-bench-submissions/verified/20251110_frogmini-14b/trajs,s3://swe-bench-submissions/verified/20251110_frogmini-14b/logs,,1
+20251118_mini-v1.15.0_gemini-3-pro-preview-20251118,google,gemini-3-pro-preview,1,371,s3://swe-bench-submissions/bash-only/20251118_mini-v1.15.0_gemini-3-pro-preview-20251118/trajs,s3://swe-bench-submissions/bash-only/20251118_mini-v1.15.0_gemini-3-pro-preview-20251118/logs,,1
+20251120_livesweagent_gemini-3-pro-preview,google,gemini-3-pro-preview,1,387,s3://swe-bench-submissions/verified/20251120_livesweagent_gemini-3-pro-preview/trajs,s3://swe-bench-submissions/verified/20251120_livesweagent_gemini-3-pro-preview/logs,,1
+20251120_mini-v1.15.0_gpt-5.1-2025-11-13,openai,gpt-5.1-2025-11-13,1,330,s3://swe-bench-submissions/bash-only/20251120_mini-v1.15.0_gpt-5.1-2025-11-13/trajs,s3://swe-bench-submissions/bash-only/20251120_mini-v1.15.0_gpt-5.1-2025-11-13/logs,,1
+20251124_mini-v1.16.0_claude-opus-4-5-20251101,anthropic,claude-opus-4-5-20251101,1,372,s3://swe-bench-submissions/bash-only/20251124_mini-v1.16.0_claude-opus-4-5-20251101/trajs,s3://swe-bench-submissions/bash-only/20251124_mini-v1.16.0_claude-opus-4-5-20251101/logs,,0
+20251124_mini-v1.16.0_gpt-5.1-codex,openai,gpt-5.1-codex,1,330,s3://swe-bench-submissions/bash-only/20251124_mini-v1.16.0_gpt-5.1-codex/trajs,s3://swe-bench-submissions/bash-only/20251124_mini-v1.16.0_gpt-5.1-codex/logs,,1
+20251124_mini-v1.17.0_minimax-m2,open_weight,minimax-m2,1,305,s3://swe-bench-submissions/bash-only/20251124_mini-v1.17.0_minimax-m2/trajs,s3://swe-bench-submissions/bash-only/20251124_mini-v1.17.0_minimax-m2/logs,,1
+20251127_openhands_claude-opus-4-5,anthropic,claude-opus-4-5,None,388,s3://swe-bench-submissions/verified/20251127_openhands_claude-opus-4-5/trajs,s3://swe-bench-submissions/verified/20251127_openhands_claude-opus-4-5/logs,,0
+20251201_mini-v1.17.1_deepseek-v3.2-reasoner,open_weight,deepseek-v3.2-reasoner,1,300,s3://swe-bench-submissions/bash-only/20251201_mini-v1.17.1_deepseek-v3.2-reasoner/trajs,s3://swe-bench-submissions/bash-only/20251201_mini-v1.17.1_deepseek-v3.2-reasoner/logs,,1
+20251201_mini-v1.17.1_glm-4.6,open_weight,glm-4.6,1,277,s3://swe-bench-submissions/bash-only/20251201_mini-v1.17.1_glm-4.6/trajs,s3://swe-bench-submissions/bash-only/20251201_mini-v1.17.1_glm-4.6/logs,,0
+20251205_sonar-foundation-agent_claude-opus-4-5,anthropic,claude-opus-4-5,1,396,s3://swe-bench-submissions/verified/20251205_sonar-foundation-agent_claude-opus-4-5/trajs,s3://swe-bench-submissions/verified/20251205_sonar-foundation-agent_claude-opus-4-5/logs,,0
+20251209_mini-v1.17.2_devstral-2512,open_weight,devstral-2512,1,269,s3://swe-bench-submissions/bash-only/20251209_mini-v1.17.2_devstral-2512/trajs,s3://swe-bench-submissions/bash-only/20251209_mini-v1.17.2_devstral-2512/logs,,1
+20251209_mini-v1.17.2_devstral-small-2512,open_weight,devstral-small-2512,1,282,s3://swe-bench-submissions/bash-only/20251209_mini-v1.17.2_devstral-small-2512/trajs,s3://swe-bench-submissions/bash-only/20251209_mini-v1.17.2_devstral-small-2512/logs,,1
+20251210_mini-v1.17.2_kimi-k2-thinking,open_weight,Kimi-K2-Thinking,1,317,s3://swe-bench-submissions/bash-only/20251210_mini-v1.17.2_kimi-k2-thinking/trajs,s3://swe-bench-submissions/bash-only/20251210_mini-v1.17.2_kimi-k2-thinking/logs,,0
+20251211_mini-v1.17.2_gpt-5.2-2025-12-11,openai,gpt-5.2-2025-12-11,1,345,s3://swe-bench-submissions/bash-only/20251211_mini-v1.17.2_gpt-5.2-2025-12-11/trajs,s3://swe-bench-submissions/bash-only/20251211_mini-v1.17.2_gpt-5.2-2025-12-11/logs,,1
+20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high,openai,gpt-5.2-2025-12-11,1,359,s3://swe-bench-submissions/bash-only/20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high/trajs,s3://swe-bench-submissions/bash-only/20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high/logs,,1
+20251215_livesweagent_claude-opus-4-5,anthropic,claude-opus-4-5-20251101,1,396,s3://swe-bench-submissions/verified/20251215_livesweagent_claude-opus-4-5/trajs,s3://swe-bench-submissions/verified/20251215_livesweagent_claude-opus-4-5/logs,,0
+20260217_mini-v2.0.0_claude-4-5-haiku-high,anthropic,claude-haiku-4-5-20251001,1,333,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-5-haiku-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_claude-4-5-opus-high,anthropic,claude-4-5-opus,1,384,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-5-opus-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_claude-4-5-sonnet-high,anthropic,claude-sonnet-4-5-20250929,1,357,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-5-sonnet-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_claude-4-6-opus,anthropic,claude-opus-4-6,1,378,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-6-opus/trajs,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_claude-4-6-opus/logs,,0
+20260217_mini-v2.0.0_deepseek-3-2-high,open_weight,deepseek-v3.2,1,350,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_deepseek-3-2-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_gemini-3-flash-high,google,gemini-3-flash-preview,1,379,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_gemini-3-flash-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_glm-5-high,open_weight,glm-5,1,364,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_glm-5-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_gpt-5-2-high,openai,gpt-5-2,1,364,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_gpt-5-2-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_gpt-5-mini,openai,gpt-5-mini-2025-08-07,1,281,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_gpt-5-mini/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_kimi-k2-5-high,open_weight,kimi-k2.5,1,354,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_kimi-k2-5-high/trajs,,no logs in the bucket,0
+20260217_mini-v2.0.0_minimax-2-5-high,open_weight,minimax-m2.5,1,379,s3://swe-bench-submissions/bash-only/20260217_mini-v2.0.0_minimax-2-5-high/trajs,,no logs in the bucket,0
+20260219_mini-v2.0.0_gpt-5-2-codex,openai,gpt-5-2-codex,1,0,s3://swe-bench-submissions/bash-only/20260219_mini-v2.0.0_gpt-5-2-codex/trajs,s3://swe-bench-submissions/bash-only/20260219_mini-v2.0.0_gpt-5-2-codex/logs,,0
+20260226_mini-v2.0.0_gemini-3-pro-high,google,gemini-3-pro-preview,1,0,s3://swe-bench-submissions/bash-only/20260226_mini-v2.0.0_gemini-3-pro-high/trajs,s3://swe-bench-submissions/bash-only/20260226_mini-v2.0.0_gemini-3-pro-high/logs,,0
+20260901_mini-v2.4.2_gemini-3-5-flash,google,gemini-3-5-flash,1,359,https://github.com/john-b-yang/20260901_mini-v2.4.2_gemini-3-5-flash/tree/main/trajs,https://github.com/john-b-yang/20260901_mini-v2.4.2_gemini-3-5-flash/tree/main/logs,no trajectories in the bucket,0
