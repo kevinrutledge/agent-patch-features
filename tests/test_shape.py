@@ -76,7 +76,8 @@ def test_decomposition_counts_functions_length_and_depth():
     )
     features = file_shape(BEFORE, after)
     assert features["functions_added"] == 1
-    assert features["touched_function_lines"] == 2 + 2
+    assert features["touched_function_lines_added"] == 2 + 2
+    assert features["touched_function_lines_removed"] == 0
     assert (features["max_depth_before"], features["max_depth_after"]) == (1, 3)
 
 
@@ -95,4 +96,15 @@ def test_shape_features_sum_counts_and_take_the_maximum_depth_across_files():
 
 def test_a_deleted_file_counts_its_removed_functions():
     features = shape_features({"a.py": BEFORE}, {"a.py": ""})
-    assert features["functions_added"] == -2
+    assert features["functions_added"] == 0
+    assert features["functions_removed"] == 2
+
+
+def test_an_addition_in_one_file_and_a_removal_in_another_both_count_and_none_is_negative():
+    added = BEFORE.replace("        use(item)\n", "        if item:\n            use(item)\n")
+    removed = BEFORE.replace("def g(items):\n    for item in items:\n        use(item)\n", "")
+    features = shape_features({"a.py": BEFORE, "b.py": BEFORE}, {"a.py": added, "b.py": removed})
+    assert features["ifs_added"] == 1
+    assert features["functions_removed"] == 1
+    assert features["calls_removed"] == 1
+    assert min(features.values()) >= 0

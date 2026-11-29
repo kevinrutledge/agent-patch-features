@@ -1,8 +1,10 @@
 """Shape features of each stored patch, ODS's repair patterns ported to Python's ast.
 
 ODS (Ye et al., TSE, arXiv 1910.12057) reads a GumTree AST diff of a Java patch. Here each tracked .py file is
-parsed before and after the patch, and a count is the after-file's count minus the before-file's, so the code the
-patch leaves alone cancels and no node matching is needed. A wrap or a guard clause needs the lines the patch
+parsed before and after the patch, and each count's per-file difference is split into an added count (the increase,
+else zero) and a removed count (the decrease, else zero) that are summed over the patch's files, so the code the patch
+leaves alone cancels with no node matching, a feature never goes negative, and a patch that adds in one file and
+removes in another shows both. A wrap or a guard clause needs the lines the patch
 changed, which come from a line diff of the two files rather than the hunk headers, so a hunk the apply chain placed
 at an offset still lands on its lines.
 
@@ -155,11 +157,13 @@ def file_shape(before: str, after: str) -> dict[str, int]:
         before_tree = ast.parse(before)
         after_tree = ast.parse(after)
     removed, inserted = changed_lines(before, after)
-    features = dict.fromkeys(DELTAS, 0)
+    features: dict[str, int] = {}
     after_counts = counts(after_tree)
     before_counts = counts(before_tree)
     for key in DELTAS:
-        features[key] = after_counts[key] - before_counts[key]
+        change = after_counts[key] - before_counts[key]
+        features[key] = max(change, 0)
+        features[key.replace("_added", "_removed")] = max(-change, 0)
 
     moved = {
         ast.unparse(node) for node in ast.walk(before_tree) if isinstance(node, ast.stmt) and node.lineno in removed
@@ -196,7 +200,8 @@ def file_shape(before: str, after: str) -> dict[str, int]:
     after_touched = touched_functions(after_tree, inserted)
     length_before = sum((f.end_lineno or f.lineno) - f.lineno + 1 for f in before_touched)
     length_after = sum((f.end_lineno or f.lineno) - f.lineno + 1 for f in after_touched)
-    features["touched_function_lines"] = length_after - length_before
+    features["touched_function_lines_added"] = max(length_after - length_before, 0)
+    features["touched_function_lines_removed"] = max(length_before - length_after, 0)
     features["max_depth_before"] = max((depth(f.body) for f in before_touched), default=0)
     features["max_depth_after"] = max((depth(f.body) for f in after_touched), default=0)
     return features
