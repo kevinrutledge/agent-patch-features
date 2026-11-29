@@ -12,6 +12,7 @@ dependencies = [
     # the harness v5 reads each instance's image and eval script from the dataset row, and the pilot's timings are
     # measured on this version
     "swebench==5.0.2",
+    "scikit-learn>=1.9.1",
 ]
 
 [dependency-groups]
@@ -45,7 +46,7 @@ mypy_path = "src"
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["py7zr", "py7zr.*", "pyarrow", "pyarrow.*", "swebench", "swebench.*", "transformers", "transformers.*"]
+module = ["py7zr", "py7zr.*", "pyarrow", "pyarrow.*", "sklearn", "sklearn.*", "swebench", "swebench.*", "transformers", "transformers.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
