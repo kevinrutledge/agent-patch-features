@@ -42,12 +42,15 @@ __all__ = [
     "gold_timeouts",
     "confirmed_tests",
     "job_manifests",
+    "job_outcome",
+    "succeeded_pods",
     "label_instance",
 ]
 
 RUNS = Path("data/runs")
 NAMESPACE = "agent-patch-features"
 FILE_TIMEOUT = 3600
+JOB_POLL_SECONDS = 10
 FLAKY_REPEATS = 20
 PASSED = {"PASSED"}
 FAILED = {"FAILED", "ERROR"}
@@ -319,6 +322,8 @@ def job_manifests(name: str, image: str, work: dict[str, str], shards: int, para
             "completions": shards,
             "parallelism": parallel,
             "backoffLimitPerIndex": 0,
+            # a pod evicted by a node drain or a spot reclaim carries DisruptionTarget, so it reruns without failing its index
+            "podFailurePolicy": {"rules": [{"action": "Ignore", "onPodConditions": [{"type": "DisruptionTarget"}]}]},
             "activeDeadlineSeconds": deadline,
             "template": {
                 "spec": {
@@ -354,6 +359,25 @@ def kubectl(*args: str, stdin: str | None = None) -> str:
     return result.stdout
 
 
+def job_outcome(status: dict) -> str | None:
+    """The Job's outcome, "Complete" or a failure naming the failed indexes, or None while it still runs."""
+    conditions = {condition["type"]: condition["status"] for condition in status.get("conditions", [])}
+    if conditions.get("Complete") == "True":
+        return "Complete"
+    if conditions.get("Failed") == "True":
+        return f"failed indexes {status.get('failedIndexes', 'unknown')}"
+    return None
+
+
+def succeeded_pods(pods: list[dict]) -> dict[int, dict]:
+    """Each completion index's succeeded pod, so a rerun's log is read rather than the evicted pod's."""
+    chosen = {}
+    for pod in pods:
+        if pod["status"].get("phase") == "Succeeded":
+            chosen[int(pod["metadata"]["annotations"]["batch.kubernetes.io/job-completion-index"])] = pod
+    return chosen
+
+
 def run_job(image: str, work: Path, shards: int, parallel: int, logs: list[Path], out: Path) -> list[float]:
     """Runs the shards as one Indexed Job, writes each index's pod log, and returns each pod's run seconds."""
     name = job_name(out)
@@ -363,15 +387,23 @@ def run_job(image: str, work: Path, shards: int, parallel: int, logs: list[Path]
                                                        "metadata": {"name": NAMESPACE}}))  # fmt: skip
     kubectl("apply", "-f", "-", stdin=yaml.safe_dump_all(manifests))
     try:
-        subprocess.run(
-            ["kubectl", "wait", "-n", NAMESPACE, f"job/{name}", "--for=jsonpath={.status.completionTime}",
-             f"--timeout={6 * 3600}s"],
-            check=True, capture_output=True,
-        )  # fmt: skip
+        deadline = time.monotonic() + 6 * 3600
+        outcome = None
+        while outcome is None:
+            if time.monotonic() > deadline:
+                raise RuntimeError(f"job {name} did not finish within 6 hours")
+            time.sleep(JOB_POLL_SECONDS)
+            outcome = job_outcome(json.loads(kubectl("get", "job", "-n", NAMESPACE, name, "-o", "json"))["status"])
+        if outcome != "Complete":
+            raise RuntimeError(f"job {name} failed: {outcome}")
         pods = json.loads(kubectl("get", "pods", "-n", NAMESPACE, "-l", f"job-name={name}", "-o", "json"))["items"]
+        chosen = succeeded_pods(pods)
+        missing = sorted(set(range(shards)) - set(chosen))
+        if missing:
+            # an evicted pod whose shard exits 0 inside its grace period counts as succeeded and is then deleted with its log
+            raise RuntimeError(f"job {name} has no succeeded pod for indexes {missing}, so their logs are gone")
         seconds = [0.0] * shards
-        for pod in pods:
-            index = int(pod["metadata"]["annotations"]["batch.kubernetes.io/job-completion-index"])
+        for index, pod in chosen.items():
             logs[index].write_text(kubectl("logs", "-n", NAMESPACE, pod["metadata"]["name"]))
             state = pod["status"]["containerStatuses"][0]["state"]["terminated"]
             started = time.mktime(time.strptime(state["startedAt"], "%Y-%m-%dT%H:%M:%SZ"))

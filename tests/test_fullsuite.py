@@ -17,9 +17,11 @@ from fullsuite import (
     is_test_file,
     job_manifests,
     job_name,
+    job_outcome,
     parse_output,
     run_side,
     statuses,
+    succeeded_pods,
 )
 
 DJANGO_SCRIPT = """#!/bin/bash
@@ -318,3 +320,30 @@ def test_a_file_that_timed_out_under_gold_yields_no_differing_test():
 
 def test_gold_timeouts_lists_the_files_the_timeout_killed():
     assert gold_timeouts(parse_output("django/django", DJANGO_LOG)) == ["tests/slow/tests.py"]
+
+
+def test_job_manifests_retry_a_disrupted_pod_without_counting_it():
+    _, job = job_manifests("fs-x", "sweb-eval/x:pilot", {"run.sh": "echo"}, 8, 4, "1", "2Gi", 3600)
+    assert job["spec"]["backoffLimitPerIndex"] == 0
+    assert job["spec"]["podFailurePolicy"]["rules"] == [
+        {"action": "Ignore", "onPodConditions": [{"type": "DisruptionTarget"}]}
+    ]
+    assert job["spec"]["template"]["spec"]["restartPolicy"] == "Never"
+
+
+def test_job_outcome_reads_complete_failed_and_running():
+    assert job_outcome({"conditions": [{"type": "Complete", "status": "True"}]}) == "Complete"
+    failed = {"conditions": [{"type": "Failed", "status": "True"}], "failedIndexes": "1"}
+    assert job_outcome(failed) == "failed indexes 1"
+    assert job_outcome({"active": 3}) is None
+
+
+def pod(index: int, phase: str, name: str) -> dict:
+    annotations = {"batch.kubernetes.io/job-completion-index": str(index)}
+    return {"metadata": {"name": name, "annotations": annotations}, "status": {"phase": phase}}
+
+
+def test_succeeded_pods_take_the_rerun_over_the_evicted_pod():
+    pods = [pod(0, "Succeeded", "a"), pod(1, "Failed", "evicted"), pod(1, "Succeeded", "rerun")]
+    chosen = succeeded_pods(pods)
+    assert {index: p["metadata"]["name"] for index, p in chosen.items()} == {0: "a", 1: "rerun"}
