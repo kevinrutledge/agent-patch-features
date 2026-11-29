@@ -1,0 +1,16 @@
+entry,model,family,source
+20240918_lingma-agent_lingma-swe-gpt-72b,Lingma SWE-GPT 72B (Qwen base),open_weight,README
+20240918_lingma-agent_lingma-swe-gpt-7b,Lingma SWE-GPT 7B (Qwen base),open_weight,README
+20241002_lingma-agent_lingma-swe-gpt-72b,Lingma SWE-GPT 72B (Qwen base),open_weight,README
+20241002_lingma-agent_lingma-swe-gpt-7b,Lingma SWE-GPT 7B (Qwen base),open_weight,README
+20241120_artemis_agent,Claude 3.5 Sonnet,anthropic,README: Claude 3.5 Sonnet used as base LLM
+20241212_google_jules_gemini_2.0_flash_experimental,Gemini 2.0 Flash,google,README and metadata name
+20250112_ugaiforge,Claude 3.5 Sonnet,anthropic,README: Claude 3.5 Sonnet used as base LLM
+20250120_Bracket,gpt-4o-mini,openai,README: Model: gpt-4o-mini
+20250203_openhands_4x_scaled,claude-3-5-sonnet-20241022 and o3-mini-2025-01-31,mixed,README: samples both and re-ranks
+20250224_tools_claude-3-7-sonnet,Claude 3.7 Sonnet,anthropic,metadata name
+20250316_augment_agent_v0,unnamed generator with an o1 majority vote,mixed,README: ensemble step uses o1
+20250405_swe-rizzo_claude37,Claude 3.7 Sonnet,anthropic,entry name
+20250415_openhands,claude-3-7-sonnet,anthropic,README
+20250610_augment_agent_v1,Claude Sonnet 4,anthropic,README: an agent using Claude Sonnet 4
+20251127_openhands_claude-opus-4-5,claude-opus-4-5,anthropic,README
