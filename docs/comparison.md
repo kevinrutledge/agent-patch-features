@@ -2,7 +2,8 @@
 
 The first comparison measures the three feature tables (`diff`, `shape`, and `process`) against churn alone on
 PatchDiff's labels. Churn alone ranked wrong patches at about twice chance on every split, and no feature table cleared
-the pre-committed rule over churn on any split.
+the pre-committed rule over churn on any split. Joined to churn, only all three tables together cleared it, on one
+split of four.
 
 ## Setup
 
@@ -64,11 +65,26 @@ The `process` table fell within noise of churn on every split.
 With 62 positives in the main set, the bootstrap intervals are wide as predicted, so settling a lead of the `diff`
 table's size requires more labeled patches and makes the case for the label farm.
 
-## What is untested
+## Churn plus each table
 
-Each feature table was scored alone rather than combined with churn. Because `diff` already includes lines added and
-lines deleted while `shape` and `process` do not, `churn` plus `shape` and `churn` plus `process` remain untested and
-are the next comparison.
+Because `diff` already includes lines added and lines deleted while `shape` and `process` do not, the second comparison
+joins the churn column to each table and scores the joined model against churn alone under the same folds and rule.
+`churn+all` joins churn to all three tables, 64 columns.
+
+| Model | Grouped | Leave repo out | Leave agent out | 68 check |
+|---|---|---|---|---|
+| `churn+shape` | 0.106 / -0.036 (-0.095 to +0.002) | 0.100 / -0.034 (-0.096 to +0.013) | 0.133 / -0.006 (-0.059 to +0.044) | 0.109 / -0.038 (-0.089 to -0.001) |
+| `churn+process` | 0.144 / +0.002 (-0.055 to +0.052) | 0.128 / -0.006 (-0.072 to +0.045) | 0.158 / +0.019 (-0.047 to +0.086) | 0.161 / +0.013 (-0.046 to +0.075) |
+| `churn+all` | 0.148 / +0.007 (-0.049 to +0.065) | 0.134 / -0.000 (-0.060 to +0.059) | 0.203 / +0.064 (+0.003 to +0.134) | 0.145 / -0.003 (-0.058 to +0.050) |
+
+Each cell gives the model's average precision, then its paired difference against churn with the 95% interval.
+
+`churn+all` passes the rule on leave agent out alone, at 0.203 against churn's 0.139 and 35.5% of wrong patches in the
+top 10%, while on the grouped split it adds +0.007 and on leave repo out nothing. One pass among the 12 combined
+comparisons is about what chance gives at a 95% interval each, so the pass is a lead to retest on the larger corpus,
+not a finding that the features add over churn. Adding `shape` lowers average precision even beside churn, with the
+interval below zero on the 68 check and touching zero on the grouped split, which points to its 32 columns adding noise
+at 62 positives and to the elastic net's short list as the next test. `process` beside churn stays within noise.
 
 ## How to reproduce
 
@@ -76,7 +92,7 @@ Generate the fold files and run the comparison script for each split and model:
 
 ```sh
 PYTHONPATH=src uv run python src/folds.py
-PYTHONPATH=src uv run python src/compare.py --split {grouped,repo,agent} --model {churn,diff,shape,process} [--positives 68]
+PYTHONPATH=src uv run python src/compare.py --split {grouped,repo,agent} --model {churn,diff,shape,process,churn+shape,churn+process,churn+all} [--positives 68]
 ```
 
 Each run writes its output to `data/derived/compare_<model>_<split>_<positives>.json`.

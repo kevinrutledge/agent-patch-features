@@ -1,7 +1,9 @@
 import numpy as np
 import pytest
 
-from compare import fit_predict, out_of_fold, paired_difference, recall_at, score, transform
+from compare import fit_predict, load_features, out_of_fold, paired_difference, recall_at, score, transform
+from folds import corpus
+from patches import DERIVED
 
 
 def make_data(n_issues: int = 150, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
@@ -58,3 +60,14 @@ def test_score_brackets_each_metric_with_its_interval():
     assert low <= result["average_precision"] <= high
     low, high = result["recall_top_10_95"]
     assert low <= result["recall_top_10"] <= high
+
+
+@pytest.mark.skipif(not (DERIVED / "features_diff.parquet").exists(), reason="derived tables not built")
+def test_a_combined_model_joins_churn_to_each_table_column_for_column():
+    rows = [row for row in corpus() if not row["stale"]][:20]
+    churn = load_features("churn", rows)
+    shape = load_features("shape", rows)
+    joined = load_features("churn+shape", rows)
+    assert joined.shape == (20, 1 + shape.shape[1])
+    assert (joined[:, :1] == churn).all() and (joined[:, 1:] == shape).all()
+    assert load_features("churn+all", rows).shape[1] == 1 + 17 + 32 + 14

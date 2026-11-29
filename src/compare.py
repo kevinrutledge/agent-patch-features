@@ -38,6 +38,11 @@ REVIEW_SHARE = 0.10
 BOOTSTRAPS = 2000
 KEYS = ["submission", "instance_id", "patch_sha"]
 TABLES = {"diff": "features_diff", "shape": "features_shape", "process": "features_process"}
+COMBINED = {
+    "churn+shape": ["churn", "shape"],
+    "churn+process": ["churn", "process"],
+    "churn+all": ["churn", "diff", "shape", "process"],
+}
 
 
 def transform(train: np.ndarray, test: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -150,6 +155,8 @@ def load_folds(split: str) -> dict[tuple[str, str], list[int]]:
 
 
 def load_features(model: str, rows: list[dict]) -> np.ndarray:
+    if model in COMBINED:
+        return np.hstack([load_features(part, rows) for part in COMBINED[model]])
     if model == "churn":
         query = f"select submission, instance_id, la + ld from '{DERIVED}/features_diff.parquet'"
     else:
@@ -175,7 +182,7 @@ def predictions(model: str, split: str, rows: list[dict]) -> np.ndarray:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["grouped", "repo", "agent"], required=True)
-    parser.add_argument("--model", choices=["churn", *TABLES], required=True)
+    parser.add_argument("--model", choices=["churn", *TABLES, *COMBINED], required=True)
     parser.add_argument("--positives", type=int, choices=[62, 68], default=62)
     args = parser.parse_args()
     rows = [row for row in corpus() if args.positives == 68 or not row["stale"]]
