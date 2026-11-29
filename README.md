@@ -28,6 +28,11 @@ label on a sample, builds the corpus of plausible patches, and trains interpreta
   .py file at the base commit and after the patch.
 - `src/process.py` computes each patch's process features from its trajectory, parsed from the three agents' formats
   to one action sequence, and flags a trajectory that does not write the files its patch changes.
+- `src/folds.py` builds the three cross-validation splits every model uses (stratified five-fold grouped by issue
+  with five seeded repeats, leave one repository out, and leave one agent out) and writes them to the committed
+  `folds/` files before scoring.
+- `src/compare.py` scores a feature table against churn alone on those folds by average precision, recall in the top 10%,
+  and ROC-AUC, and tests whether the table improves over churn with a paired bootstrap interval resampled by issue.
 
 `docs/pilot.md` reports the pilot, and `docs/model-choice.md` the models and their settings.
 
@@ -54,6 +59,8 @@ PYTHONPATH=src uv run --group encoder python src/lengths.py
 PYTHONPATH=src uv run python src/features.py
 PYTHONPATH=src uv run python src/shape.py
 PYTHONPATH=src uv run python src/process.py
+PYTHONPATH=src uv run python src/folds.py
+PYTHONPATH=src uv run python src/compare.py --split grouped --model churn
 docker pull --platform linux/amd64 swebench/sweb.eval.x86_64.django_1776_django-12209:latest
 docker tag swebench/sweb.eval.x86_64.django_1776_django-12209:latest sweb-eval/django__django-12209:pilot
 PYTHONPATH=src uv run python src/fullsuite.py --instance django__django-12209 \

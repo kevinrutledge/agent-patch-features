@@ -97,7 +97,7 @@ that fired applies that argument: the feature is the model's own term. Both mode
 patch's score is an exact sum of per-feature terms.
 
 **Logistic regression.** `log1p` on the count features, z-scored on the training fold, then
-`LogisticRegression(penalty="l2", solver="lbfgs")` with C from a log grid by instance-grouped CV on log loss, so the
+`LogisticRegression(C=..., max_iter=1000)` (L2 via default `l1_ratio=0.0` and `lbfgs` solver, since scikit-learn 1.9.1 deprecates `penalty`) with C from a log grid by instance-grouped CV on log loss, so the
 chosen model is also the best calibrated. The diff features are correlated, churn with hunks and files touched, and
 L1 keeps one of a correlated pair arbitrarily, so the named feature would change across bootstrap samples, while L2
 spreads the weight. No class weights, since reweighting moves the intercept and breaks calibration, and the gate
