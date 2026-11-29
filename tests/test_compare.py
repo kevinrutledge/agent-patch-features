@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from compare import fit_predict, out_of_fold, paired_difference, recall_at, transform
+from compare import fit_predict, out_of_fold, paired_difference, recall_at, score, transform
 
 
 def make_data(n_issues: int = 150, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
@@ -48,3 +48,13 @@ def test_the_paired_rule_calls_a_planted_signal_an_addition_and_noise_not():
     noise = generator.random(len(y))
     assert paired_difference(baseline, planted, y, groups)["adds"] is True
     assert paired_difference(baseline, noise, y, groups)["adds"] is False
+
+
+def test_score_brackets_each_metric_with_its_interval():
+    y, groups = make_data()
+    scores = y + 0.8 * np.random.default_rng(3).random(len(y))
+    result = score(scores, y, groups)
+    low, high = result["average_precision_95"]
+    assert low <= result["average_precision"] <= high
+    low, high = result["recall_top_10_95"]
+    assert low <= result["recall_top_10"] <= high

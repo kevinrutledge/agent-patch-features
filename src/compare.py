@@ -28,6 +28,7 @@ __all__ = [
     "main",
     "out_of_fold",
     "paired_difference",
+    "resamples",
     "recall_at",
     "score",
 ]
@@ -90,10 +91,36 @@ def recall_at(scores: np.ndarray, y: np.ndarray, share: float = REVIEW_SHARE) ->
     return float(y[reviewed].sum() / y.sum())
 
 
-def score(scores: np.ndarray, y: np.ndarray) -> dict[str, float]:
+def resamples(y: np.ndarray, groups: np.ndarray, seed: int) -> list[np.ndarray]:
+    """Return row indices for each bootstrap resample by drawing issues with replacement from one seeded generator so an
+    issue's patches move together, and drop any resample with no wrong patch because average precision is undefined on it.
+    The scores and the paired rule draw the same resamples from the same seed.
+    """
+    generator = np.random.default_rng(seed)
+    names, members = np.unique(groups, return_inverse=True)
+    rows_of = [np.flatnonzero(members == group) for group in range(len(names))]
+    drawn_sets = []
+    for _ in range(BOOTSTRAPS):
+        drawn = generator.integers(0, len(names), len(names))
+        index = np.concatenate([rows_of[group] for group in drawn])
+        if y[index].sum() == 0:
+            continue
+        drawn_sets.append(index)
+    return drawn_sets
+
+
+def score(scores: np.ndarray, y: np.ndarray, groups: np.ndarray, seed: int = 0) -> dict[str, float | list[float]]:
+    """Compute average precision and recall in the top 10 percent, each with a 95 percent percentile interval over the issue
+    resamples, plus ROC-AUC and the base rate.
+    """
+    drawn_sets = resamples(y, groups, seed)
+    precision = [average_precision_score(y[index], scores[index]) for index in drawn_sets]
+    recall = [recall_at(scores[index], y[index]) for index in drawn_sets]
     return {
         "average_precision": float(average_precision_score(y, scores)),
+        "average_precision_95": [float(value) for value in np.percentile(precision, [2.5, 97.5])],
         "recall_top_10": recall_at(scores, y),
+        "recall_top_10_95": [float(value) for value in np.percentile(recall, [2.5, 97.5])],
         "roc_auc": float(roc_auc_score(y, scores)),
         "base_rate": float(y.mean()),
     }
@@ -106,18 +133,10 @@ def paired_difference(
     replacement so the three patches of an issue move together. Resamples with no wrong patch are skipped, and ``adds`` is
     true only when the interval's lower bound is above zero.
     """
-    generator = np.random.default_rng(seed)
-    names, members = np.unique(groups, return_inverse=True)
-    rows_of = [np.flatnonzero(members == group) for group in range(len(names))]
-    differences = []
-    for _ in range(BOOTSTRAPS):
-        drawn = generator.integers(0, len(names), len(names))
-        index = np.concatenate([rows_of[group] for group in drawn])
-        if y[index].sum() == 0:
-            continue
-        differences.append(
-            average_precision_score(y[index], candidate[index]) - average_precision_score(y[index], baseline[index])
-        )
+    differences = [
+        average_precision_score(y[index], candidate[index]) - average_precision_score(y[index], baseline[index])
+        for index in resamples(y, groups, seed)
+    ]
     low, high = np.percentile(differences, [2.5, 97.5])
     observed = average_precision_score(y, candidate) - average_precision_score(y, baseline)
     return {"difference": float(observed), "low": float(low), "high": float(high), "adds": bool(low > 0)}
@@ -163,10 +182,15 @@ def main() -> None:
     y = np.array([row["wrong"] for row in rows], dtype=int)
     groups = np.array([row["instance_id"] for row in rows])
     churn = predictions("churn", args.split, rows)
-    result: dict = {"split": args.split, "positives": int(y.sum()), "patches": len(rows), "churn": score(churn, y)}
+    result: dict = {
+        "split": args.split,
+        "positives": int(y.sum()),
+        "patches": len(rows),
+        "churn": score(churn, y, groups),
+    }
     if args.model != "churn":
         candidate = predictions(args.model, args.split, rows)
-        result[args.model] = score(candidate, y)
+        result[args.model] = score(candidate, y, groups)
         result["paired"] = paired_difference(churn, candidate, y, groups)
     out = DERIVED / f"compare_{args.model}_{args.split}_{args.positives}.json"
     out.write_text(json.dumps(result, indent=2) + "\n")
