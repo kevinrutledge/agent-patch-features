@@ -38,11 +38,14 @@ label on a sample, builds the corpus of plausible patches, and trains interpreta
   and writes the committed `corpus/selection.csv` before any of them is downloaded.
 - `src/contract.py` downloads each selected patch, graded log, and trajectory, and quarantines a row whose patch is
   missing or differs from the diff its graded run applied.
+- `src/smoke.py` runs the AWS smoke test before the label farm (budget alert, one self-terminating k3s spot machine,
+  10 pilot instances relabeled to compare labels and native speed, teardown). AWS steps dry-run without `--execute`.
 - `src/cost.py` projects the label farm's container-hours and wall days per repository from the pilot's measured
   runs, charging gold once per issue and a candidate run per patch.
 
-`docs/pilot.md` reports the pilot, `docs/model-choice.md` the models and their settings, `docs/comparison.md` the
-feature tables against churn, and `docs/cost.md` the label farm's projected cost.
+`docs/pilot.md` reports the pilot, `docs/model-choice.md` the models and their settings,
+`docs/comparison.md` the feature tables against churn, `docs/cost.md` the label farm's projected cost, and
+`docs/smoke-test.md` how to run the AWS smoke test and read its result.
 
 ## Running it
 
@@ -72,6 +75,7 @@ PYTHONPATH=src uv run python src/compare.py --split grouped --model churn
 PYTHONPATH=src uv run python src/selection.py
 PYTHONPATH=src uv run python src/contract.py
 PYTHONPATH=src uv run python src/cost.py
+PYTHONPATH=src uv run python src/smoke.py launch   # a dry run; see docs/smoke-test.md
 docker pull --platform linux/amd64 swebench/sweb.eval.x86_64.django_1776_django-12209:latest
 docker tag swebench/sweb.eval.x86_64.django_1776_django-12209:latest sweb-eval/django__django-12209:pilot
 PYTHONPATH=src uv run python src/fullsuite.py --instance django__django-12209 \
