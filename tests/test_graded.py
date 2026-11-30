@@ -1,4 +1,6 @@
-from graded import compare, graded_span
+import json
+
+from graded import changed_lines, compare, graded_span
 
 BASE = "6e9c5ee"
 SIGNING = """diff --git a/django/core/signing.py b/django/core/signing.py
@@ -117,3 +119,28 @@ def test_compare_reads_a_quoted_path_as_its_own_file():
 def test_compare_skips_a_combined_merge_diff():
     merge = "diff --cc django/core/signing.py\nindex 1,2..3\n++ merged line\n"
     assert compare(SIGNING, graded_span(log(merge + SIGNING, show_diff=""), BASE), "") == "match"
+
+
+def test_graded_span_reads_the_file_mode_form_of_the_diff_command():
+    newer = log(SIGNING).replace(f"+ git diff {BASE}\n", f"+ git -c core.fileMode=false diff {BASE}\n")
+    assert compare(SIGNING, graded_span(newer, BASE), DOCS) == "match"
+
+
+def test_graded_span_reads_a_log_stored_as_one_json_string():
+    assert compare(SIGNING, graded_span(json.dumps(log(SIGNING)), BASE), DOCS) == "match"
+
+
+def test_graded_span_ends_at_the_test_checkout_when_the_log_runs_no_install():
+    no_install = log(SIGNING).split("+ source /opt/miniconda3/bin/activate")[0] + f"+ git checkout {BASE} tests/x.py\n"
+    assert compare(SIGNING, graded_span(no_install, BASE), DOCS) == "match"
+
+
+def test_a_patch_with_no_git_headers_matches_its_graded_diff():
+    headerless = SIGNING.split("\n", 2)[2]
+    assert headerless.startswith("--- a/django/core/signing.py")
+    assert compare(headerless, graded_span(log(SIGNING), BASE), DOCS) == "match"
+
+
+def test_a_merge_combined_diff_still_counts_no_lines():
+    merge = "diff --cc django/core/signing.py\nindex 1,2..3\n--- a/django/core/signing.py\n+++ b/django/core/signing.py\n@@@ -1,1 -1,1 +1,1 @@@\n++x\n"
+    assert changed_lines(merge) == ({}, set())

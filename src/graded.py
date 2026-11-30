@@ -40,17 +40,24 @@ STATUS_MODIFIED = re.compile(r"^\tmodified:   (\S+)$", re.M)
 def graded_span(test_output: str, base_commit: str) -> str | None:
     """The log from `git status` to the install with the trace lines of the three git commands dropped, or None when
     the log does not run them."""
-    diff_command = f"+ git diff {base_commit}\n"
-    if diff_command not in test_output:
+    if test_output.startswith('"'):
+        # the bash-only submissions store the whole log as one JSON string
+        test_output = json.loads(test_output)
+    # the newer harness runs the diff with core.fileMode off, so a mode-only change does not show as a diff
+    found = re.search(rf"^\+ git (?:-c core\.fileMode=false )?diff {re.escape(base_commit)}\n", test_output, re.M)
+    if found is None:
         return None
-    before, after = test_output.split(diff_command, 1)
+    diff_command = found.group(0)
+    before, after = test_output[: found.start()], test_output[found.end() :]
     status_start = before.rfind("+ git status\n")
     if status_start == -1:
         return None
     span = before[status_start:] + after
-    end = span.find(NEXT_COMMAND)
-    if end == -1:
+    # a harness that skips the install goes straight from the diff to checking out the test files
+    ends = [found for found in (span.find(NEXT_COMMAND), span.find(f"\n+ git checkout {base_commit} ")) if found != -1]
+    if not ends:
         return None
+    end = min(ends)
     trace = {"+ git status", "+ git show", diff_command.rstrip("\n")}
     return "".join(line for line in span[: end + 1].splitlines(keepends=True) if line.rstrip("\n") not in trace)
 
@@ -63,6 +70,10 @@ def changed_lines(diff: str) -> tuple[dict[str, Counter[str]], set[str]]:
     files: dict[str, Counter[str]] = {}
     created: set[str] = set()
     current: str | None = None
+    # some submissions store a plain unified diff with no `diff --git` line, so `+++ b/` starts each file there, and
+    # only in text with no `diff` line at all, since a merge's `diff --cc` also prints `+++ b/` lines to skip
+    plain = not any(line.startswith("diff ") for line in diff.splitlines())
+    old_path = ""
     for line in diff.splitlines():
         header = DIFF_HEADER.match(line)
         if header is not None:
@@ -71,6 +82,15 @@ def changed_lines(diff: str) -> tuple[dict[str, Counter[str]], set[str]]:
             continue
         if line.startswith("diff "):
             current = None
+            continue
+        if plain and line.startswith(("--- a/", "--- /dev/null")):
+            old_path = line
+            continue
+        if plain and line.startswith("+++ b/"):
+            current = line[len("+++ b/") :].split("\t")[0]
+            files.setdefault(current, Counter())
+            if old_path.startswith("--- /dev/null"):
+                created.add(current)
             continue
         if current is None:
             continue
