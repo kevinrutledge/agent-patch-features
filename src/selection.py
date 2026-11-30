@@ -1,16 +1,15 @@
 """Fixes which SWE-bench Verified submissions join the labeled corpus, before any is downloaded or labeled.
 
-Each model family gets an equal share of the target, so the leave-one-model-out split has more than one family to hold
-out. A family with fewer patches than its share gives all it has and the rest is spread over the others. Whole
-submissions are drawn so each harness stays intact, single-attempt entries before the rest, in an order fixed by the
-seed. `corpus/selection.csv` is committed, so the draw exists before any label does.
+Every single-attempt submission whose graded patches can be read joins, with the three PatchDiff already labeled. An
+entry can be labeled when the bucket holds its logs, since the graded patch and the run that applied it live there. Its
+model family decides only whether it can stand in a leave-one-model-out fold, and its trajectories only whether it has
+process features. `corpus/selection.csv` is committed, so the corpus exists before any label does.
 """
 
 import argparse
 import csv
 import io
 import json
-import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -23,7 +22,6 @@ __all__ = [
     "FAMILIES",
     "MODELS",
     "SELECTION",
-    "TARGET",
     "family",
     "inventory",
     "main",
@@ -37,8 +35,6 @@ SELECTION = Path("corpus/selection.csv")
 MODELS = Path("corpus/models.csv")
 BUCKET = Path("corpus/bucket.csv")
 BUCKET_ROOT = "s3://swe-bench-submissions/"
-TARGET = 12800
-SEED = 20261129
 FAMILIES = ["anthropic", "openai", "google", "open_weight"]
 OPEN_WEIGHT = ("qwen", "deepseek", "kimi", "glm", "minimax", "devstral", "llama", "deepswe", "frog", "mcts", "swe-rl")
 EMBEDDINGS = ("embed",)
@@ -73,8 +69,8 @@ def inventory(
     named: dict[str, dict] | None = None,
     bucket: dict[str, dict] | None = None,
 ) -> list[dict]:
-    """One row per submission with its family, models, attempts, resolved count, and trajectories, and the reason it is
-    left out: no trajectories, no model named, or models from several families or an unlisted vendor."""
+    """One row per submission with its family, models, attempts, resolved count, and asset paths, with the reason it
+    cannot be labeled, no trajectories named or no logs in the bucket, kept apart from why its family is unknown."""
     rows = []
     for entry in sorted(path for path in verified.iterdir() if (path / "metadata.yaml").exists()):
         meta = yaml.safe_load((entry / "metadata.yaml").read_text()) or {}
@@ -92,28 +88,32 @@ def inventory(
         logs = (meta.get("assets") or {}).get("logs")
         attempts = str((tags.get("system") or {}).get("attempts"))
         chosen_family = LABELED.get(entry.name) or (families.pop() if len(families) == 1 else None)
+        note = ""
+        if not models:
+            note = "no model named"
+        elif chosen_family is None:
+            note = "models from several families or an unlisted vendor"
+        counted = (bucket or {}).get(entry.name)
         reason = ""
         if entry.name in LABELED:
             reason = ""
         elif not trajs:
             reason = "no trajectories"
-        elif not models:
-            reason = "no model named"
-        elif chosen_family is None:
-            reason = "models from several families or an unlisted vendor"
-        elif bucket is not None and entry.name in bucket and int(bucket[entry.name]["trajs_objects"]) == 0:
-            reason = "no trajectories in the bucket"
-        elif bucket is not None and entry.name in bucket and int(bucket[entry.name]["logs_objects"]) == 0:
+        elif resolved.get(entry.name, 0) == 0:
+            reason = "no resolved instances recorded"
+        elif counted is not None and int(counted["logs_objects"]) == 0:
             reason = "no logs in the bucket"
         rows.append(
             {
                 "entry": entry.name,
                 "family": chosen_family or "",
+                "family_note": note,
                 "models": ";".join(str(model) for model in models),
                 "attempts": attempts,
                 "resolved": resolved.get(entry.name, 0),
                 "trajs": trajs or "",
                 "logs": logs or "",
+                "process": int(counted is None or int(counted["trajs_objects"]) > 0),
                 "excluded": reason,
             }
         )
@@ -127,40 +127,20 @@ def named_models(path: Path = MODELS) -> dict[str, dict]:
         return {row["entry"]: row for row in csv.DictReader(handle)}
 
 
-def select(rows: list[dict], target: int = TARGET, seed: int = SEED) -> list[str]:
-    """The submissions drawn for the corpus, whole, by family quota, labeled entries first, then single-attempt ones."""
-    generator = random.Random(seed)
-    pools: dict[str, list[dict]] = {name: [] for name in FAMILIES}
-    for row in rows:
-        if not row["excluded"] and row["family"] in pools and row["resolved"] > 0:
-            pools[row["family"]].append(row)
-    for name in FAMILIES:
-        shuffled = sorted(pools[name], key=lambda row: row["entry"])
-        generator.shuffle(shuffled)
-        pools[name] = sorted(shuffled, key=lambda row: (row["entry"] not in LABELED, row["attempts"] != "1"))
-    quotas = {name: target // len(FAMILIES) for name in FAMILIES}
-    available = {name: sum(row["resolved"] for row in pools[name]) for name in FAMILIES}
-    short = [name for name in FAMILIES if available[name] < quotas[name]]
-    spare = sum(quotas[name] - available[name] for name in short)
-    full = [name for name in FAMILIES if name not in short]
-    for name in short:
-        quotas[name] = available[name]
-    for name in full:
-        quotas[name] += spare // len(full)
-    chosen = []
-    for name in FAMILIES:
-        total = 0
-        for row in pools[name]:
-            if total + row["resolved"] <= quotas[name]:
-                chosen.append(row["entry"])
-                total += row["resolved"]
-    return sorted(chosen)
+def select(rows: list[dict]) -> list[str]:
+    """Every single-attempt submission that can be labeled, with the three PatchDiff already labeled."""
+    return sorted(
+        row["entry"]
+        for row in rows
+        if row["entry"] in LABELED or (row["attempts"] == "1" and not row["excluded"] and row["resolved"] > 0)
+    )
 
 
 def render(rows: list[dict], chosen: list[str]) -> str:
     """The inventory as CSV with a selected column, so a test can compare the committed file with a rebuild."""
     out = io.StringIO()
-    columns = ["entry", "family", "models", "attempts", "resolved", "trajs", "logs", "excluded", "selected"]
+    columns = ["entry", "family", "family_note", "models", "attempts", "resolved", "trajs", "logs", "process", "excluded",
+               "selected"]  # fmt: skip
     writer = csv.DictWriter(out, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     picked = set(chosen)
@@ -177,9 +157,9 @@ def count_objects(url: str) -> int:
 
 
 def check_bucket(rows: list[dict]) -> str:
-    """Each candidate's trajectory and log object counts as CSV, since metadata can name an asset path the bucket holds
+    """Each submission's trajectory and log object counts as CSV, since metadata can name an asset path the bucket holds
     nothing under, and a submission with no logs has no graded patch to label or check."""
-    candidates = [row for row in rows if not row["excluded"]]
+    candidates = [row for row in rows if row["trajs"] or row["logs"]]
     with ThreadPoolExecutor(max_workers=8) as pool:
         counted = list(pool.map(lambda row: (count_objects(row["trajs"]), count_objects(row["logs"])), candidates))
     out = io.StringIO()
@@ -212,7 +192,8 @@ def main() -> None:
     by_family: dict[str, int] = {}
     for row in rows:
         if row["entry"] in chosen:
-            by_family[row["family"]] = by_family.get(row["family"], 0) + row["resolved"]
+            name = row["family"] or "no model fold"
+            by_family[name] = by_family.get(name, 0) + row["resolved"]
     print(f"{len(chosen)} entries, {sum(by_family.values())} patches, by family {by_family}")
 
 
