@@ -26,8 +26,9 @@ label on a sample, builds the corpus of plausible patches, and trains interpreta
   files and counts of the files the patch creates.
 - `src/shape.py` computes each patch's shape features, ODS's repair patterns ported to Python's `ast`, on each tracked
   .py file at the base commit and after the patch.
-- `src/process.py` computes each patch's process features from its trajectory, parsed from the three agents' formats
-  to one action sequence, and flags a trajectory that does not write the files its patch changes.
+- `src/process.py` computes each patch's process features from its trajectory, parsed from each harness's format to one
+  action sequence, and flags a trajectory that does not write the files its patch changes. Agentless has no agent steps,
+  so it has no process features.
 - `src/folds.py` builds the three cross-validation splits every model uses (stratified five-fold grouped by issue
   with five seeded repeats, leave one repository out, and leave one agent out) and writes them to the committed
   `folds/` files before scoring.
