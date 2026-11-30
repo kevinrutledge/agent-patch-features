@@ -33,8 +33,10 @@ label on a sample, builds the corpus of plausible patches, and trains interpreta
   `folds/` files before scoring.
 - `src/compare.py` scores a feature table against churn alone on those folds by average precision, recall in the top 10%,
   and ROC-AUC, and tests whether the table improves over churn with a paired bootstrap interval resampled by issue.
-- `src/selection.py` draws the submissions that join the corpus, an equal share per model family, and writes the
-  committed `corpus/selection.csv` before any of them is downloaded.
+- `src/selection.py` selects every single-attempt submission whose graded patches can be read, with PatchDiff's three,
+  and writes the committed `corpus/selection.csv` before any of them is downloaded.
+- `src/contract.py` downloads each selected patch, graded log, and trajectory, and quarantines a row whose patch is
+  missing or differs from the diff its graded run applied.
 - `src/cost.py` projects the label farm's container-hours and wall days per repository from the pilot's measured
   runs, charging gold once per issue and a candidate run per patch.
 
@@ -67,6 +69,7 @@ PYTHONPATH=src uv run python src/process.py
 PYTHONPATH=src uv run python src/folds.py
 PYTHONPATH=src uv run python src/compare.py --split grouped --model churn
 PYTHONPATH=src uv run python src/selection.py
+PYTHONPATH=src uv run python src/contract.py
 PYTHONPATH=src uv run python src/cost.py
 docker pull --platform linux/amd64 swebench/sweb.eval.x86_64.django_1776_django-12209:latest
 docker tag swebench/sweb.eval.x86_64.django_1776_django-12209:latest sweb-eval/django__django-12209:pilot
