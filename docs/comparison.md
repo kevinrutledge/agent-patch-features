@@ -44,13 +44,13 @@ interval.
 | `churn` | 0.142 (0.092 to 0.235) | 0.134 (0.083 to 0.227) | 0.139 (0.092 to 0.228) | 0.147 (0.097 to 0.237) |
 | `diff` (17 features) | 0.176 (0.116 to 0.292) / +0.034 (-0.026 to +0.107) | 0.148 (0.093 to 0.249) / +0.015 (-0.055 to +0.092) | 0.181 (0.108 to 0.271) / +0.042 (-0.026 to +0.104) | 0.171 (0.109 to 0.269) / +0.023 (-0.047 to +0.100) |
 | `shape` (32 features) | 0.099 (0.065 to 0.162) / -0.043 (-0.106 to -0.003) | 0.108 (0.067 to 0.195) / -0.026 (-0.090 to +0.036) | 0.127 (0.080 to 0.209) / -0.012 (-0.069 to +0.041) | 0.108 (0.072 to 0.171) / -0.040 (-0.095 to -0.004) |
-| `process` (14 features) | 0.124 (0.081 to 0.207) / -0.018 (-0.095 to +0.042) | 0.113 (0.071 to 0.191) / -0.021 (-0.098 to +0.039) | 0.115 (0.074 to 0.185) / -0.024 (-0.098 to +0.036) | 0.152 (0.096 to 0.238) / +0.004 (-0.067 to +0.069) |
+| `process` (14 features) | 0.124 (0.081 to 0.205) / -0.018 (-0.096 to +0.042) | 0.113 (0.070 to 0.190) / -0.021 (-0.098 to +0.039) | 0.112 (0.073 to 0.177) / -0.027 (-0.103 to +0.028) | 0.150 (0.095 to 0.238) / +0.003 (-0.068 to +0.069) |
 
 On the secondary metrics, `churn` alone reached 24.2% recall in the top 10% (13.8% to 36.7%) and 0.649 ROC-AUC on the
 grouped split, 24.2% recall and 0.591 ROC-AUC on leave repo out, 25.8% recall and 0.647 ROC-AUC on leave agent out, and
 22.1% recall and 0.627 ROC-AUC on the 68 check. Over the three main splits (grouped, leave repo out, and leave agent
 out), `diff` reached 22.6% recall in the top 10% on each split and ROC-AUC of 0.685, 0.611, and 0.671. Over the same
-three splits, `shape` scored ROC-AUC of 0.549, 0.509, and 0.603, while `process` scored 0.628, 0.566, and 0.602.
+three splits, `shape` scored ROC-AUC of 0.549, 0.509, and 0.603, while `process` scored 0.627, 0.565, and 0.600.
 
 ## What the results show
 
@@ -74,12 +74,12 @@ joins the churn column to each table and scores the joined model against churn a
 | Model | Grouped | Leave repo out | Leave agent out | 68 check |
 |---|---|---|---|---|
 | `churn+shape` | 0.106 / -0.036 (-0.095 to +0.002) | 0.100 / -0.034 (-0.096 to +0.013) | 0.133 / -0.006 (-0.059 to +0.044) | 0.109 / -0.038 (-0.089 to -0.001) |
-| `churn+process` | 0.144 / +0.002 (-0.055 to +0.052) | 0.128 / -0.006 (-0.072 to +0.045) | 0.158 / +0.019 (-0.047 to +0.086) | 0.161 / +0.013 (-0.046 to +0.075) |
-| `churn+all` | 0.148 / +0.007 (-0.049 to +0.065) | 0.134 / -0.000 (-0.060 to +0.059) | 0.203 / +0.064 (+0.003 to +0.134) | 0.145 / -0.003 (-0.058 to +0.050) |
+| `churn+process` | 0.143 / +0.002 (-0.057 to +0.050) | 0.127 / -0.007 (-0.072 to +0.044) | 0.157 / +0.018 (-0.048 to +0.083) | 0.160 / +0.013 (-0.046 to +0.074) |
+| `churn+all` | 0.147 / +0.005 (-0.049 to +0.063) | 0.134 / -0.000 (-0.059 to +0.059) | 0.200 / +0.061 (+0.001 to +0.130) | 0.144 / -0.004 (-0.058 to +0.049) |
 
 Each cell gives the model's average precision, then its paired difference against churn with the 95% interval.
 
-`churn+all` passes the rule on leave agent out alone, at 0.203 against churn's 0.139 and 35.5% of wrong patches in the
+`churn+all` passes the rule on leave agent out alone, at 0.200 against churn's 0.139 and 35.5% of wrong patches in the
 top 10%, while on the grouped split it adds +0.007 and on leave repo out nothing. One pass among the 12 combined
 comparisons is about what chance gives at a 95% interval each, so the pass is a lead to retest on the larger corpus,
 not a finding that the features add over churn. Adding `shape` lowers average precision even beside churn, with the
