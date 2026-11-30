@@ -16,6 +16,7 @@ apply behind.
 
 import ast
 import difflib
+import json
 import re
 import subprocess
 import tempfile
@@ -26,6 +27,7 @@ from pathlib import Path
 import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
+import requests
 
 from features import sections
 from patches import DATASET, DERIVED, SESSION
@@ -34,6 +36,7 @@ __all__ = ["main", "file_shape", "shape_features", "base_file", "apply_patch"]
 
 FILES = Path("data/raw/files")
 OUT = DERIVED / "features_shape.parquet"
+FAILED = DERIVED / "shape_failed.json"
 WRAPS = {ast.If: "wraps_if", ast.Try: "wraps_try", ast.For: "wraps_loop", ast.While: "wraps_loop"}
 BLOCKS = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.Try, ast.With, ast.AsyncWith, ast.Match)
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -259,16 +262,23 @@ def main() -> None:
         """
     ).fetchall()
     table = []
+    failed = []
     for submission, instance_id, sha, repo, base_commit, patch in rows:
         texts = [text for text in re.split(r"(?m)^(?=diff --git )", patch) if text.startswith("diff --git ")]
-        tracked = [(text, sections(text)[0]) for text in texts]
-        tracked = [(text, s) for text, s in tracked if s.path.endswith(".py") and not s.created]
-        before = {s.path: base_file(repo, base_commit, s.path) for _, s in tracked}
-        after = apply_patch("".join(text for text, _ in tracked), before) if before else {}
-        features = shape_features(before, after)
+        try:
+            tracked = [(text, sections(text)[0]) for text in texts]
+            tracked = [(text, s) for text, s in tracked if s.path.endswith(".py") and not s.created]
+            before = {s.path: base_file(repo, base_commit, s.path) for _, s in tracked}
+            after = apply_patch("".join(text for text, _ in tracked), before) if before else {}
+            features = shape_features(before, after)
+        except (RuntimeError, SyntaxError, ValueError, UnicodeDecodeError, requests.HTTPError) as error:
+            failed.append({"submission": submission, "instance_id": instance_id, "reason": str(error)[:200]})
+            continue
         table.append({"submission": submission, "instance_id": instance_id, "patch_sha": sha, **features})
     pq.write_table(pa.Table.from_pylist(table), OUT)
-    print(f"{len(table)} patches to {OUT}")
+    # a row whose base files will not fetch or parse, or whose patch will not apply, is left out and listed here
+    FAILED.write_text(json.dumps(failed, indent=1) + "\n")
+    print(f"{len(table)} patches to {OUT}, {len(failed)} failed")
 
 
 if __name__ == "__main__":

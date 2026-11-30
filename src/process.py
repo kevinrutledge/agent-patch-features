@@ -24,7 +24,7 @@ import pyarrow.parquet as pq
 
 from features import sections
 from graded import ENVIRONMENT_FILES
-from patches import DERIVED, WANG_SUBMISSIONS
+from patches import DERIVED, S3_DIR, WANG_SUBMISSIONS
 
 __all__ = [
     "covers_patch",
@@ -45,6 +45,7 @@ __all__ = [
 ]
 
 OUT = DERIVED / "features_process.parquet"
+UNPARSED = DERIVED / "process_unparsed.json"
 # the agents' checkouts sit under a per-run directory, a tmpXXXX temp directory for CodeStory, under /tmp or macOS's
 # /var/folders, and /workspace/<repo>__<version> or /testbed for the other two, which also write scratch files to
 # /workspace itself; a relative path can start with ./
@@ -681,17 +682,24 @@ def main() -> None:
     glob = f"{DERIVED}/patches/**/*.parquet"
     rows = duckdb.execute(
         f"""
-        select submission, instance_id, patch_sha, patch, trajectory
-        from read_parquet('{glob}', hive_partitioning=true)
+        select submission, instance_id, patch_sha, patch, trajectory, trajectory_key
+        from read_parquet('{glob}', hive_partitioning=true, union_by_name=true)
         order by submission, instance_id
         """
     ).fetchall()
-    missing = [(submission, instance_id) for submission, instance_id, _, _, trajectory in rows if trajectory is None]
-    if missing:
-        raise ValueError(f"{len(missing)} patches have no trajectory: {missing[:5]}")
     table = []
-    for submission, instance_id, sha, patch, trajectory in rows:
-        actions = parse(submission, trajectory)
+    unparsed = []
+    for submission, instance_id, sha, patch, trajectory, trajectory_key in rows:
+        if trajectory is None and trajectory_key:
+            trajectory = (S3_DIR / trajectory_key).read_bytes().decode(errors="replace")
+        if trajectory is None:
+            unparsed.append({"submission": submission, "instance_id": instance_id, "reason": "no trajectory"})
+            continue
+        try:
+            actions = parse(submission, trajectory)
+        except (ValueError, KeyError, json.JSONDecodeError) as error:
+            unparsed.append({"submission": submission, "instance_id": instance_id, "reason": str(error)[:200]})
+            continue
         table.append(
             {
                 "submission": submission,
@@ -702,8 +710,12 @@ def main() -> None:
             }
         )
     pq.write_table(pa.Table.from_pylist(table), OUT)
-    uncovered = [(row["submission"], row["instance_id"]) for row in table if not row["covers_patch"]]
-    print(f"{len(table)} patches to {OUT}, {len(uncovered)} whose trajectory does not write the patch: {uncovered}")
+    # a row with no parsable trajectory is left out of the table and listed here, so no row gets empty features
+    UNPARSED.write_text(json.dumps(unparsed, indent=1) + "\n")
+    uncovered = sum(1 for row in table if not row["covers_patch"])
+    print(
+        f"{len(table)} patches to {OUT}, {len(unparsed)} unparsed, {uncovered} whose trajectory does not write the patch"
+    )
 
 
 if __name__ == "__main__":

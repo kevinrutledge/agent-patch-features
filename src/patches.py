@@ -8,6 +8,7 @@ Two tables come out. `patches` has one row per (submission, instance), partition
 `distinct_patches` has one row per distinct patch text on an instance, with every submission that produced it.
 """
 
+import csv
 import hashlib
 import json
 import re
@@ -34,6 +35,7 @@ __all__ = [
     "build_patch",
     "dedup",
     "write_tables",
+    "load_corpus_patches",
 ]
 
 WANG_SUBMISSIONS = [
@@ -44,6 +46,9 @@ WANG_SUBMISSIONS = [
 SOURCE = "swe-bench-experiments"
 BUCKET = "https://swe-bench-submissions.s3.amazonaws.com"
 VERIFIED = Path("data/raw/experiments/evaluation/verified")
+CONTRACT = Path("data/derived/contract.parquet")
+SELECTION = Path("corpus/selection.csv")
+BUCKET_ROOT = "s3://swe-bench-submissions/"
 DATASET = Path("data/raw/verified/test.parquet")
 S3_DIR = Path("data/raw/s3")
 # a created file's header carries `new file mode` before its first hunk
@@ -70,6 +75,9 @@ class Patch:
     source: str
     fail_to_pass: tuple[str, ...]
     pass_to_pass: tuple[str, ...]
+    # a corpus row names its downloaded trajectory under data/raw/s3 instead of carrying it, since 18,000 of them in
+    # memory at once exceed the machine
+    trajectory_key: str | None = None
 
 
 def normalize_patch_text(text: str) -> str:
@@ -106,7 +114,14 @@ def model_of(metadata: dict) -> str:
     return match.group(1)
 
 
-def build_patch(submission: str, metadata: dict, row: dict, patch_text: str, trajectory: str | None) -> Patch:
+def build_patch(
+    submission: str,
+    metadata: dict,
+    row: dict,
+    patch_text: str,
+    trajectory: str | None,
+    trajectory_key: str | None = None,
+) -> Patch:
     text = normalize_patch_text(patch_text)
     return Patch(
         instance_id=row["instance_id"],
@@ -120,6 +135,7 @@ def build_patch(submission: str, metadata: dict, row: dict, patch_text: str, tra
         source=SOURCE,
         fail_to_pass=tuple(row["FAIL_TO_PASS"]),
         pass_to_pass=tuple(row["PASS_TO_PASS"]),
+        trajectory_key=trajectory_key,
     )
 
 
@@ -205,6 +221,50 @@ def load_patches() -> list[Patch]:
     return patches
 
 
+def corpus_model(row: dict, metadata: dict) -> str:
+    """The submission's model, from `corpus/selection.csv`, which also carries the models recovered for entries whose
+    metadata names none."""
+    if row["models"]:
+        return row["models"].split(";")[0]
+    return model_of(metadata)
+
+
+def load_corpus_patches() -> list[Patch]:
+    """Every contract-passing patch outside PatchDiff's three, read from its downloaded `patch.diff` and trajectory through
+    the same schema as the pilot's, so the extractors treat both corpora alike."""
+    cursor = duckdb.execute(f"select * from '{DATASET}'")
+    names = [column[0] for column in cursor.description]
+    rows = {values[names.index("instance_id")]: dict(zip(names, values, strict=True)) for values in cursor.fetchall()}
+    with SELECTION.open() as handle:
+        selected = {row["entry"]: row for row in csv.DictReader(handle)}
+    passing = duckdb.execute(
+        f"select submission, instance_id, trajectory_key from '{CONTRACT}' where status = 'pass' order by 1, 2"
+    ).fetchall()
+    patches = []
+    metadata_of: dict[str, dict] = {}
+    for submission, instance, trajectory_key in passing:
+        if submission in WANG_SUBMISSIONS:
+            continue
+        if submission not in metadata_of:
+            metadata_of[submission] = yaml.safe_load((VERIFIED / submission / "metadata.yaml").read_text())
+        metadata = metadata_of[submission]
+        logs = metadata["assets"]["logs"].removeprefix(BUCKET_ROOT).rstrip("/")
+        patch_text = (S3_DIR / logs / instance / "patch.diff").read_bytes().decode()
+        tags = metadata.get("tags") or {}
+        model = corpus_model(selected[submission], metadata)
+        harness = tags.get("agent") or (metadata.get("info") or {}).get("name") or submission
+        patch = build_patch(
+            submission,
+            {**metadata, "tags": {**tags, "model": [model], "agent": harness}},
+            rows[instance],
+            patch_text,
+            None,
+            trajectory_key or None,
+        )
+        patches.append(patch)
+    return patches
+
+
 def write_tables(patches: list[Patch], derived: Path) -> None:
     rows = []
     for patch in patches:
@@ -228,6 +288,8 @@ def write_tables(patches: list[Patch], derived: Path) -> None:
 
 def main() -> None:
     patches = load_patches()
+    if CONTRACT.exists():
+        patches += load_corpus_patches()
     write_tables(patches, DERIVED)
     glob = f"{DERIVED}/distinct_patches/**/*.parquet"
     distinct, instances = duckdb.execute(
