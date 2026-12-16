@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    env:
+      UV_PYTHON_PREFERENCE: only-managed
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.11.21"
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run --locked ruff check --output-format=github
+      - name: Format
+        run: uv run --locked ruff format --check
+      - name: Types
+        run: uv run --locked mypy
+      - name: Tests
+        run: uv run --locked python -m pytest -q
