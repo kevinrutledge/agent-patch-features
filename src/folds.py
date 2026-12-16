@@ -1,14 +1,16 @@
-"""Build cross-validation folds for all thesis models from PatchDiff labels on the 877 resolved patches.
+"""Build committed cross-validation fold tables for the 877 pilot patches.
 
-Splits are written to the committed files ``folds/grouped.csv``, ``folds/repo.csv``, and ``folds/agent.csv`` before
-any model is scored so folds cannot be chosen after a result. The main split keeps every patch for a SWE-bench issue
-in one fold because each issue appears up to three times, once per agent, and splitting it would leak the issue, while
-the other two splits leave one repository or one agent out.
+Writes deterministic ``folds/grouped.csv`` (issue-grouped 5-fold CV across 5 seeds),
+``folds/repo.csv`` (leave-one-repository-out), and ``folds/agent.csv`` (leave-one-agent-out)
+before any model runs; training and scoring models live in ``compare.py``.
 """
+
+from __future__ import annotations
 
 import csv
 import io
 from pathlib import Path
+from typing import Any
 
 import duckdb
 import numpy as np
@@ -16,59 +18,72 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from patches import DERIVED
 
-__all__ = ["FOLDS", "N_SPLITS", "SEEDS", "corpus", "grouped_folds", "leave_one_out", "main", "render"]
+__all__ = [
+    "FOLDS",
+    "N_SPLITS",
+    "SEEDS",
+    "corpus",
+    "grouped_folds",
+    "leave_one_out",
+    "main",
+    "render",
+]
 
 FOLDS = Path("folds")
 N_SPLITS = 5
 SEEDS = range(5)
 
 
-def corpus() -> list[dict]:
-    """Return every labeled patch with its repository, PatchDiff wrong label, and stale flag. Six rows are stale positives
-    labeled wrong by PatchDiff whose stored patch fails its own graded tests on regrading, so they were never plausible
-    and the main comparison excludes them.
+def corpus() -> list[dict[str, Any]]:
+    """Return every labeled pilot patch with repository, wrong label, and stale-regrade flag.
+
+    Six PatchDiff positives fail their own graded tests on regrading and are flagged ``stale``
+    so the primary model comparison excludes them.
     """
     query = f"""
-        select l.submission, l.instance_id, split_part(l.instance_id, '__', 1) as repo, l.patchdiff_wrong as wrong,
-               coalesce(l.patchdiff_wrong and not r.resolved, false) as stale
+        select
+            l.submission,
+            l.instance_id,
+            split_part(l.instance_id, '__', 1) as repo,
+            l.patchdiff_wrong as wrong,
+            coalesce(l.patchdiff_wrong and not r.resolved, false) as stale
         from '{DERIVED}/patchdiff_labels.parquet' l
         left join '{DERIVED}/regrade.parquet' r using (submission, instance_id)
         order by l.submission, l.instance_id
     """
     columns = ["submission", "instance_id", "repo", "wrong", "stale"]
-    return [dict(zip(columns, values, strict=True)) for values in duckdb.execute(query).fetchall()]
+    with duckdb.connect() as conn:
+        raw_rows = conn.execute(query).fetchall()
+    return [dict(zip(columns, values, strict=True)) for values in raw_rows]
 
 
-def grouped_folds(rows: list[dict], seed: int) -> list[int]:
-    """Assign each row to one of five folds, stratified on the wrong label so each fold gets a similar share of positives,
-    with every patch for an issue in the same fold and the split reproduced by the seed.
-    """
+def grouped_folds(rows: list[dict[str, Any]], seed: int) -> list[int]:
+    """Assign each row to one of ``N_SPLITS`` stratified folds keeping each ``instance_id`` together."""
     labels = np.array([row["wrong"] for row in rows])
     groups = np.array([row["instance_id"] for row in rows])
-    folds = [0] * len(rows)
+    assignments = [0] * len(rows)
     splitter = StratifiedGroupKFold(n_splits=N_SPLITS, shuffle=True, random_state=seed)
-    for fold, (_, test) in enumerate(splitter.split(np.zeros(len(rows)), labels, groups)):
-        for index in test:
-            folds[index] = fold
-    return folds
+    for fold_index, (_, test_indices) in enumerate(splitter.split(np.zeros(len(rows)), labels, groups)):
+        for row_index in test_indices:
+            assignments[row_index] = fold_index
+    return assignments
 
 
-def leave_one_out(rows: list[dict], key: str) -> list[int]:
-    """Assign each row's fold to the index of its ``key`` value (a repository or an agent) in sorted order, one fold per value."""
-    values = sorted({row[key] for row in rows})
-    return [values.index(row[key]) for row in rows]
+def leave_one_out(rows: list[dict[str, Any]], key: str) -> list[int]:
+    """Assign each row the sorted index of its ``key`` value so each group forms one held-out fold."""
+    unique_values = sorted({row[key] for row in rows})
+    return [unique_values.index(row[key]) for row in rows]
 
 
-def render(rows: list[dict], columns: dict[str, list[int]]) -> str:
-    """Format the fold table as CSV text, one row per patch and one column per fold assignment, so tests can compare the
-    committed file against a rebuild.
-    """
-    out = io.StringIO()
-    writer = csv.writer(out, lineterminator="\n")
+def render(rows: list[dict[str, Any]], columns: dict[str, list[int]]) -> str:
+    """Serialize ``rows`` and fold assignment ``columns`` as LF-delimited CSV."""
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
     writer.writerow(["submission", "instance_id", *columns])
     for index, row in enumerate(rows):
-        writer.writerow([row["submission"], row["instance_id"], *(folds[index] for folds in columns.values())])
-    return out.getvalue()
+        fold_values = [assignments[index] for assignments in columns.values()]
+        writer.writerow([row["submission"], row["instance_id"], *fold_values])
+    return buffer.getvalue()
 
 
 def main() -> None:
@@ -78,9 +93,9 @@ def main() -> None:
     (FOLDS / "grouped.csv").write_text(render(rows, grouped))
     (FOLDS / "repo.csv").write_text(render(rows, {"fold": leave_one_out(rows, "repo")}))
     (FOLDS / "agent.csv").write_text(render(rows, {"fold": leave_one_out(rows, "submission")}))
-    print(
-        f"{len(rows)} patches, {sum(row['wrong'] for row in rows)} positives, {sum(row['stale'] for row in rows)} stale"
-    )
+    positives = sum(row["wrong"] for row in rows)
+    stale = sum(row["stale"] for row in rows)
+    print(f"{len(rows)} patches, {positives} positives, {stale} stale")
 
 
 if __name__ == "__main__":

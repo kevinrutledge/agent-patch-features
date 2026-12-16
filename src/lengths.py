@@ -1,64 +1,85 @@
-"""Measures how many encoder tokens a patch takes, which sets the context the black-box ceiling needs.
+"""Measure encoder token lengths for gold patches, agent patches, and issue-plus-diff inputs.
 
-The ceiling reads the issue text and then the diff of the files the repo tracks, without the files the patch creates.
-Each tokenizer is pinned by its Hub revision, and the limits are each model's position count less the two special
-tokens: 510 and 1,022 for a RoBERTa-shaped model, 2,046 and 4,094 for a long-context one.
+Quantifies truncation rates at standard encoder context limits using revision-pinned Hub
+tokenizers; model training and evaluation live in ``compare.py``.
 """
+
+from __future__ import annotations
 
 import json
 import statistics
+from typing import Any
 
 import duckdb
 from transformers import AutoTokenizer
 
 from patches import DATASET, DERIVED, tracked_diff
 
-__all__ = ["main", "summarize"]
+__all__ = [
+    "LIMITS",
+    "TOKENIZERS",
+    "main",
+    "summarize",
+]
 
 TOKENIZERS = {
     "jhu-clsp/ettin-encoder-150m": "45d08642849e5c5701b162671ac811b7654bfd9f",
     "microsoft/unixcoder-base": "5604afdc964f6c53782a6813140ade5216b99006",
 }
+# Each threshold is a model position limit (512, 1024, 2048, 4096) minus two special tokens.
 LIMITS = [510, 1022, 2046, 4094]
 OUT = DERIVED / "lengths.json"
 
 
-def summarize(lengths: list[int]) -> dict:
-    """The median, the 90th and 95th percentiles by nearest rank, and the share over each limit."""
+def nearest_rank(ordered: list[int], quantile: float) -> int:
+    """Return the nearest-rank percentile value from an ascending sequence."""
+    index = min(len(ordered) - 1, int(quantile * len(ordered)))
+    return ordered[index]
+
+
+def summarize(lengths: list[int]) -> dict[str, Any]:
+    """Return count, median, p90, p95, and the fraction of lengths exceeding each context limit."""
     ordered = sorted(lengths)
-
-    def rank(p: float) -> int:
-        return ordered[min(len(ordered) - 1, int(p * len(ordered)))]
-
-    summary: dict = {"n": len(ordered), "median": statistics.median(ordered), "p90": rank(0.9), "p95": rank(0.95)}
+    summary: dict[str, Any] = {
+        "n": len(ordered),
+        "median": statistics.median(ordered),
+        "p90": nearest_rank(ordered, 0.90),
+        "p95": nearest_rank(ordered, 0.95),
+    }
     for limit in LIMITS:
         summary[f"over_{limit}"] = sum(1 for length in ordered if length > limit) / len(ordered)
     return summary
 
 
 def main() -> None:
-    gold = duckdb.execute(f"select patch from '{DATASET}'").fetchall()
-    glob = f"{DERIVED}/patches/**/*.parquet"
-    agent = duckdb.execute(
-        f"""
-        select p.patch, d.problem_statement
-        from read_parquet('{glob}', hive_partitioning=true) p join '{DATASET}' d using (instance_id)
-        """
-    ).fetchall()
-    sets = {
-        "verified_gold": [patch for (patch,) in gold],
-        "agent_patches": [patch for patch, _ in agent],
-        "issue_then_agent_patch": [f"{issue}\n\n{patch}" for patch, issue in agent],
-        "agent_tracked_diff": [tracked_diff(patch) for patch, _ in agent],
-        "issue_then_agent_tracked_diff": [f"{issue}\n\n{tracked_diff(patch)}" for patch, issue in agent],
+    patch_glob = f"{DERIVED}/patches/**/*.parquet"
+    with duckdb.connect() as conn:
+        gold_rows = conn.execute(f"select patch from '{DATASET}'").fetchall()
+        agent_rows = conn.execute(
+            f"""
+            select p.patch, d.problem_statement
+            from read_parquet('{patch_glob}', hive_partitioning=true) p
+            join '{DATASET}' d using (instance_id)
+            """
+        ).fetchall()
+
+    text_sets = {
+        "verified_gold": [patch for (patch,) in gold_rows],
+        "agent_patches": [patch for patch, _ in agent_rows],
+        "issue_then_agent_patch": [f"{issue}\n\n{patch}" for patch, issue in agent_rows],
+        "agent_tracked_diff": [tracked_diff(patch) for patch, _ in agent_rows],
+        "issue_then_agent_tracked_diff": [f"{issue}\n\n{tracked_diff(patch)}" for patch, issue in agent_rows],
     }
-    results: dict = {}
+
+    results: dict[str, dict[str, dict[str, Any]]] = {}
     for name, revision in TOKENIZERS.items():
         tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
-        results[name] = {
-            label: summarize([len(tokenizer(text, add_special_tokens=False)["input_ids"]) for text in texts])
-            for label, texts in sets.items()
-        }
+        by_set: dict[str, dict[str, Any]] = {}
+        for label, texts in text_sets.items():
+            token_counts = [len(tokenizer(text, add_special_tokens=False)["input_ids"]) for text in texts]
+            by_set[label] = summarize(token_counts)
+        results[name] = by_set
+
     OUT.write_text(json.dumps({"revisions": TOKENIZERS, "results": results}, indent=2) + "\n")
     for name, by_set in results.items():
         for label, summary in by_set.items():
