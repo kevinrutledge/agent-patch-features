@@ -4,48 +4,48 @@ Detects and attributes failing agent patches from interpretable shape, diff, and
 
 A coding agent's patch can pass the tests it was graded on and still be wrong. Wang, Pradel, and Liu (ICSE 2026,
 arXiv 2503.15223) ran every developer test in the repository under 877 resolved SWE-bench Verified patches from three
-Claude 3.5 Sonnet agents and found 68 that fail a developer test the gold patch passes. This repo replicates that
+Claude 3.5 Sonnet agents and found 68 that fail a developer test the gold patch passes. This repository replicates that
 label on a sample, builds the corpus of plausible patches, and trains interpretable models on features of each patch.
 
 ## Layout
 
-- `src/counts.py` counts the resolved (instance, submission) pairs on SWE-bench Verified from SWE-bench/experiments.
+- `src/counts.py` counts the resolved `(instance, submission)` pairs on SWE-bench Verified from `SWE-bench/experiments`.
 - `src/patches.py` fetches the 877 patches and their trajectories from the public submissions bucket and writes the
   `patches` and `distinct_patches` Parquet tables.
 - `src/labels.py` joins PatchDiff's per-patch labels from the Zenodo archive (10.5281/zenodo.17074796).
 - `src/graded.py` checks each stored patch against the diff its graded run applied.
-- `src/fullsuite.py` runs every developer test file of an instance under a patch in the SWE-bench image, and labels
-  the patch against the gold run with PatchDiff's flaky filter.
+- `src/fullsuite.py` (with `src/fullsuite_k8s.py` for Kubernetes jobs) runs every developer test file of an instance
+  under a patch in the SWE-bench image and labels the patch against the gold run with PatchDiff's flaky filter.
 - `src/regrade.py` runs the SWE-bench harness on the stored patches whose graded log does not show them.
-- `src/sample.py` draws the replication sample, stratified by repo, with a positive control.
-- `src/replicate.py` labels the sample with the runner and scores it against PatchDiff.
-- `src/label_split.py` counts the sample under the paper's functional-only label and the thesis label, beside the
+- `src/sample.py` draws the replication sample, stratified by repository, with a positive control.
+- `src/replicate.py` labels the sample with the full-suite runner and scores agreement against PatchDiff.
+- `src/label_split.py` counts the sample under the paper's functional-only label and the thesis label alongside the
   runner's raw difference, with Wilson and Clopper-Pearson intervals and their exact coverage.
-- `src/lengths.py` measures patch lengths in encoder tokens, which sets the ceiling's context.
-- `src/features.py` computes each patch's diff features, Kamei et al.'s diff-only change measures over the tracked
-  files and counts of the files the patch creates.
-- `src/shape.py` computes each patch's shape features, ODS's repair patterns ported to Python's `ast`, on each tracked
-  .py file at the base commit and after the patch.
-- `src/process.py` computes each patch's process features from its trajectory, parsed from each harness's format to one
-  action sequence, and flags a trajectory that does not write the files its patch changes. Agentless has no agent steps,
-  so it has no process features.
-- `src/folds.py` builds the three cross-validation splits every model uses (stratified five-fold grouped by issue
-  with five seeded repeats, leave one repository out, and leave one agent out) and writes them to the committed
-  `folds/` files before scoring.
-- `src/compare.py` scores a feature table against churn alone on those folds by average precision, recall in the top 10%,
-  and ROC-AUC, and tests whether the table improves over churn with a paired bootstrap interval resampled by issue.
-- `src/selection.py` selects every single-attempt submission whose graded patches can be read, with PatchDiff's three,
-  and writes the committed `corpus/selection.csv` before any of them is downloaded.
-- `src/contract.py` downloads each selected patch, graded log, and trajectory, and quarantines a row whose patch is
+- `src/lengths.py` measures patch lengths in encoder tokens to set the encoder ceiling's context window.
+- `src/features.py` computes each patch's diff features: Kamei et al.'s diff-only change measures over tracked files
+  and counts of files created by the patch.
+- `src/shape.py` computes each patch's shape features (ODS's repair patterns ported to Python's `ast`) on each tracked
+  `.py` file at the base commit and after the patch.
+- `src/process.py` (with `src/process_bash.py` and `src/process_parsers.py`) computes each patch's process features
+  from its trajectory by mapping each harness format to a shared action sequence, and flags trajectories that do not
+  write the files their patch changes. Agentless has no agent steps, so it has no process features.
+- `src/folds.py` builds the three cross-validation splits every model uses (stratified five-fold grouped by issue with
+  five seeded repeats, leave one repository out, and leave one agent out) and writes them to the committed `folds/`
+  files before scoring.
+- `src/compare.py` scores a feature table against churn alone on those folds by average precision, recall in the top
+  10%, and ROC-AUC, and tests whether the table improves over churn with a paired bootstrap interval resampled by issue.
+- `src/selection.py` selects every single-attempt submission whose graded patches can be read alongside PatchDiff's
+  three, writing the committed `corpus/selection.csv` before any submission is downloaded.
+- `src/contract.py` downloads each selected patch, graded log, and trajectory, quarantining any row whose patch is
   missing or differs from the diff its graded run applied.
 - `src/smoke.py` runs the AWS smoke test before the label farm (budget alert, one self-terminating k3s spot machine,
   10 pilot instances relabeled to compare labels and native speed, teardown). AWS steps dry-run without `--execute`.
-- `src/cost.py` projects the label farm's container-hours and wall days per repository from the pilot's measured
-  runs, charging gold once per issue and a candidate run per patch.
+- `src/cost.py` projects the label farm's container-hours and wall days per repository from the pilot's measured runs,
+  charging gold once per issue and a candidate run per patch.
 
-`docs/pilot.md` reports the pilot, `docs/model-choice.md` the models and their settings,
-`docs/comparison.md` the feature tables against churn, `docs/cost.md` the label farm's projected cost, and
-`docs/smoke-test.md` how to run the AWS smoke test and read its result.
+`docs/pilot.md` reports the pilot, `docs/model-choice.md` documents the models and their settings,
+`docs/comparison.md` compares the feature tables against churn, `docs/cost.md` projects the label farm's compute cost,
+and `docs/smoke-test.md` covers running the AWS smoke test and interpreting its output.
 
 ## Running it
 
@@ -82,9 +82,9 @@ PYTHONPATH=src uv run python src/fullsuite.py --instance django__django-12209 \
   --submission 20241221_codestory_midwit_claude-3-5-sonnet_swe-search --shards 8 --parallel 4
 ```
 
-The experiments checkout and the Verified revision are pinned, so the counts and the rows reproduce. `src/graded.py`
-reads each base commit's diff through `gh api`, so it needs an
-authenticated `gh`. The images are amd64 only and run under Rosetta on Apple silicon.
+The experiments checkout and the Verified revision are pinned, so the counts and rows reproduce. Because `src/graded.py`
+reads each base commit's diff through `gh api`, it requires an authenticated `gh` CLI. The Docker images are `amd64`
+only and run under Rosetta on Apple silicon.
 
 ## Tests
 
