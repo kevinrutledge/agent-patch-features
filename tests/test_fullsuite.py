@@ -219,7 +219,8 @@ def test_build_script_skips_the_files_excluded_after_discovery(tmp_path):
 def test_build_script_shards_the_reruns_of_one_file(tmp_path):
     script = build_script("django/django", DJANGO_SCRIPT, DJANGO_TEST_PATCH, repeats=3)
     tail = script.split("set +x\n", 1)[1].replace("cd /testbed\n", f"cd {tmp_path}\n", 1)
-    tail = tail.replace("/work/", f"{tmp_path}/work/").replace("/tmp/", f"{tmp_path}/tmp/")
+    # Replace both paths in one pass because Linux pytest tmp_path itself starts with /tmp/.
+    tail = re.sub(r"/(work|tmp)/", lambda match: f"{tmp_path}/{match.group(1)}/", tail)
     (tmp_path / "work").mkdir()
     (tmp_path / "tmp").mkdir()
     (tmp_path / "work" / "files.txt").write_text("tests/a/tests.py\ta.tests\ntests/b/tests.py\tb.tests\n")
