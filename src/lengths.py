@@ -11,7 +11,6 @@ import statistics
 from typing import Any
 
 import duckdb
-from transformers import AutoTokenizer
 
 from patches import DATASET, DERIVED, tracked_diff
 
@@ -70,6 +69,9 @@ def main() -> None:
         "agent_tracked_diff": [tracked_diff(patch) for patch, _ in agent_rows],
         "issue_then_agent_tracked_diff": [f"{issue}\n\n{tracked_diff(patch)}" for patch, issue in agent_rows],
     }
+
+    # Import lazily so tests and CPU-only installs without the encoder extra can import summarize.
+    from transformers import AutoTokenizer
 
     results: dict[str, dict[str, dict[str, Any]]] = {}
     for name, revision in TOKENIZERS.items():
