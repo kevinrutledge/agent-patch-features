@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" width="960" height="435" role="img" aria-label="SWE-bench Verified patch evaluation comparing churn baseline against diff, process, and AST shape features">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="434" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+  <text x="32" y="34" class="mono" font-size="11" font-weight="600" fill="#1d4ed8">871 CLEAN RESOLVED SWE-BENCH VERIFIED PATCHES · 62 WRONG (0.071 CHANCE) · 2,000 ISSUE BOOTSTRAPS</text>
+  <text x="32" y="59" class="sans" font-size="18" font-weight="700" fill="#0b1220">Simple churn hits 2x chance across splits; 32 AST shape features overfit and hurt precision</text>
+  <text x="32" y="92" class="sans" font-size="13" font-weight="700" fill="#0b1220">A. Average precision across three holdout splits</text>
+  <rect x="32" y="101" width="10" height="10" rx="2" fill="#1d4ed8" />
+  <text x="47" y="110" class="sans" font-size="11" fill="#475569">Grouped</text>
+  <rect x="108" y="101" width="10" height="10" rx="2" fill="#047857" />
+  <text x="123" y="110" class="sans" font-size="11" fill="#475569">Leave Repo Out</text>
+  <rect x="220" y="101" width="10" height="10" rx="2" fill="#d97706" />
+  <text x="235" y="110" class="sans" font-size="11" fill="#475569">Leave Agent Out</text>
+  <line x1="68.0" y1="338.0" x2="458.0" y2="338.0" stroke="#cbd5e1" />
+  <text x="60.0" y="342.0" text-anchor="end" class="mono" font-size="10" fill="#64748b">0.00</text>
+  <line x1="68.0" y1="289.8" x2="458.0" y2="289.8" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="60.0" y="293.8" text-anchor="end" class="mono" font-size="10" fill="#64748b">0.05</text>
+  <line x1="68.0" y1="241.6" x2="458.0" y2="241.6" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="60.0" y="245.6" text-anchor="end" class="mono" font-size="10" fill="#64748b">0.10</text>
+  <line x1="68.0" y1="193.5" x2="458.0" y2="193.5" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="60.0" y="197.5" text-anchor="end" class="mono" font-size="10" fill="#64748b">0.15</text>
+  <line x1="68.0" y1="145.3" x2="458.0" y2="145.3" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="60.0" y="149.3" text-anchor="end" class="mono" font-size="10" fill="#64748b">0.20</text>
+  <line x1="68.0" y1="269.6" x2="458.0" y2="269.6" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 3" />
+  <text x="456.0" y="264.6" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#dc2626">chance = 0.071</text>
+  <rect x="81.8" y="201.2" width="20.0" height="136.8" rx="2.5" fill="#1d4ed8" />
+  <rect x="106.8" y="208.9" width="20.0" height="129.1" rx="2.5" fill="#047857" />
+  <rect x="131.8" y="204.1" width="20.0" height="133.9" rx="2.5" fill="#d97706" />
+  <text x="116.8" y="356.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#0b1220">Churn baseline</text>
+  <text x="116.8" y="370.0" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">0.142 grp</text>
+  <rect x="179.2" y="168.4" width="20.0" height="169.6" rx="2.5" fill="#1d4ed8" />
+  <rect x="204.2" y="195.4" width="20.0" height="142.6" rx="2.5" fill="#047857" />
+  <rect x="229.2" y="163.6" width="20.0" height="174.4" rx="2.5" fill="#d97706" />
+  <text x="214.2" y="356.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#0b1220">Diff (17 cols)</text>
+  <text x="214.2" y="370.0" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">0.176 grp</text>
+  <rect x="276.8" y="218.5" width="20.0" height="119.5" rx="2.5" fill="#1d4ed8" />
+  <rect x="301.8" y="229.1" width="20.0" height="108.9" rx="2.5" fill="#047857" />
+  <rect x="326.8" y="230.1" width="20.0" height="107.9" rx="2.5" fill="#d97706" />
+  <text x="311.8" y="356.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#0b1220">Process (14 cols)</text>
+  <text x="311.8" y="370.0" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">0.124 grp</text>
+  <rect x="374.2" y="242.6" width="20.0" height="95.4" rx="2.5" fill="#1d4ed8" />
+  <rect x="399.2" y="233.9" width="20.0" height="104.1" rx="2.5" fill="#047857" />
+  <rect x="424.2" y="215.6" width="20.0" height="122.4" rx="2.5" fill="#d97706" />
+  <text x="409.2" y="356.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#0b1220">AST Shape (32 cols)</text>
+  <text x="409.2" y="370.0" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">0.099 grp</text>
+  <line x1="486" y1="86" x2="486" y2="372" stroke="#e2e8f0" />
+  <text x="508" y="92" class="sans" font-size="13" font-weight="700" fill="#0b1220">B. Paired AP difference vs churn (grouped, 95% CI)</text>
+  <text x="508" y="110" class="sans" font-size="11" fill="#475569">Pre-committed rule: lower CI bound must exceed 0.000 (none passed)</text>
+  <line x1="646.0" y1="126.0" x2="646.0" y2="338.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="646.0" y="354.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">-0.10</text>
+  <line x1="696.0" y1="126.0" x2="696.0" y2="338.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="696.0" y="354.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">-0.05</text>
+  <line x1="746.0" y1="126.0" x2="746.0" y2="338.0" stroke="#0b1220" stroke-width="1.5" />
+  <text x="746.0" y="354.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">+0.00</text>
+  <line x1="796.0" y1="126.0" x2="796.0" y2="338.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="796.0" y="354.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">+0.05</text>
+  <line x1="846.0" y1="126.0" x2="846.0" y2="338.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="846.0" y="354.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">+0.10</text>
+  <text x="606.0" y="156.5" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">Diff (17)</text>
+  <line x1="720.0" y1="152.5" x2="853.0" y2="152.5" stroke="#1d4ed8" stroke-width="2.2" />
+  <line x1="720.0" y1="147.5" x2="720.0" y2="157.5" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="853.0" y1="147.5" x2="853.0" y2="157.5" stroke="#1d4ed8" stroke-width="2" />
+  <circle cx="780.0" cy="152.5" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+  <text x="865.0" y="156.5" text-anchor="start" class="mono" font-size="10.5" font-weight="600" fill="#1d4ed8">+0.034</text>
+  <text x="606.0" y="209.5" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">Churn + All (64)</text>
+  <line x1="697.0" y1="205.5" x2="809.0" y2="205.5" stroke="#1d4ed8" stroke-width="2.2" />
+  <line x1="697.0" y1="200.5" x2="697.0" y2="210.5" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="809.0" y1="200.5" x2="809.0" y2="210.5" stroke="#1d4ed8" stroke-width="2" />
+  <circle cx="751.0" cy="205.5" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+  <text x="821.0" y="209.5" text-anchor="start" class="mono" font-size="10.5" font-weight="600" fill="#1d4ed8">+0.005</text>
+  <text x="606.0" y="262.5" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">Process (14)</text>
+  <line x1="650.0" y1="258.5" x2="788.0" y2="258.5" stroke="#1d4ed8" stroke-width="2.2" />
+  <line x1="650.0" y1="253.5" x2="650.0" y2="263.5" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="788.0" y1="253.5" x2="788.0" y2="263.5" stroke="#1d4ed8" stroke-width="2" />
+  <circle cx="728.0" cy="258.5" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+  <text x="800.0" y="262.5" text-anchor="start" class="mono" font-size="10.5" font-weight="600" fill="#1d4ed8">-0.018</text>
+  <text x="606.0" y="315.5" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">AST Shape (32)</text>
+  <line x1="640.0" y1="311.5" x2="743.0" y2="311.5" stroke="#dc2626" stroke-width="2.2" />
+  <line x1="640.0" y1="306.5" x2="640.0" y2="316.5" stroke="#dc2626" stroke-width="2" />
+  <line x1="743.0" y1="306.5" x2="743.0" y2="316.5" stroke="#dc2626" stroke-width="2" />
+  <circle cx="703.0" cy="311.5" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+  <text x="755.0" y="315.5" text-anchor="start" class="mono" font-size="10.5" font-weight="600" fill="#dc2626">-0.043</text>
+  <line x1="32" y1="388" x2="928" y2="388" stroke="#e2e8f0" />
+  <text x="32" y="411" class="sans" font-size="11.5" fill="#475569"><tspan font-weight="700" fill="#0b1220">Method: </tspan>Average precision across four splits vs 0.071 chance (left), with 95% paired bootstrap CIs vs churn over 2,000 issue resamples (right).</text>
+</svg>
