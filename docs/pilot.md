@@ -63,7 +63,7 @@ file, so the log does not show what was graded. The harness resolves all nine st
 ## The runner
 
 `src/fullsuite.py` runs one patch in the instance's SWE-bench image. The container applies the patch with the harness's
-chain of apply commands, runs the dataset row's `eval_script` up to its start-of-tests marker (installing the repo and
+chain of apply commands, runs the dataset row's `eval_script` up to its test-start marker (installing the repo and
 applying the test patch), and then executes every file selected by PatchDiff's `is_test_file` as a separate invocation
 of the row's test command under a 3,600-second timeout. A patch is marked wrong when a test passes under the gold patch
 and fails or errors under the candidate, and then passes in all 20 gold reruns while failing in at least one of 20
