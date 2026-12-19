@@ -38,7 +38,7 @@ and sets a flag so results can be reported with and without those rows.
 
 Ettin-150m supports 7,999 positions and is MIT licensed. Its 68M sibling was fine-tuned on Apple silicon (MPS) at 1,536
 tokens, batch 2, fp32, and its ONNX export changed 0 of 200 decisions against PyTorch, settling the export path for the
-family. UniXcoder was pretrained on code with comments and ASTs, but its 1,026 positions truncate the issue-plus-diff
+family. UniXcoder was pretrained on code with comments and ASTs, but its 1,026 positions truncate the combined issue and diff
 input in a quarter of patches. It remains the runner-up because code pretraining has improved patch classification in
 prior work: APPT (Zhang et al., TSE 2024, arXiv 2301.12453) gained 2.8 points of precision and 3.3 of AUC by swapping
 BERT for GraphCodeBERT on 1,183 Defects4J patches.
@@ -56,11 +56,11 @@ on a V100 through emulation, the dtype is set explicitly.
 
 Prior work informs the ceiling design in three ways. First, encoder vectors and expert features complement each other:
 on JIT-Defects4J, CodeBERT alone reaches an AUC of 0.856 and CodeBERT with expert features reaches 0.881 (CCT5, Lin et
-al., FSE 2023, arXiv 2305.10785), so an encoder-plus-features row tests whether the features carry signal the encoder
+al., FSE 2023, arXiv 2305.10785), so an encoder plus tabular features row tests whether the features carry signal the encoder
 misses. Second, leakage control affects scores more than model choice: a 7B code model scores 68.26 F1 on BigVul and
 3.09 on PrimeVul once duplicates are removed and the split is chronological (Ding et al., ICSE 2025, arXiv 2403.18624),
-motivating our instance-grouped, leave-one-repo-out, and post-cutoff splits. Third, no prior paper fine-tunes an
-encoder on SWE-bench agent patches against execution labels; SWE-rebench fine-tunes Qwen2.5-72B-Instruct on Verified
+motivating our instance-grouped, leave one repo out, and post-cutoff splits. Third, no prior paper fine-tunes an
+encoder on SWE-bench agent patches against execution labels. SWE-rebench fine-tunes Qwen2.5-72B-Instruct on Verified
 annotations to judge task quality rather than patch correctness (arXiv 2505.20411).
 
 ## The judge

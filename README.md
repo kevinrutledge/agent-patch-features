@@ -34,11 +34,11 @@ Before testing 64 engineered features, the study locks a single pre-registered b
 
 ![Average precision across splits and paired 95% bootstrap difference vs churn](docs/figures/churn-vs-feature-tables.svg)
 
-Measured on the 871 clean patches (62 wrong, `0.071` chance base rate; full tables in [docs/comparison.md](docs/comparison.md)):
+Measured on the 871 clean patches (62 wrong, `0.071` chance base rate, with full tables in [docs/comparison.md](docs/comparison.md)):
 
 | Model | Grouped AP | Leave Repo Out | Leave Agent Out | What It Means |
 | --- | ---: | ---: | ---: | --- |
-| **Churn baseline** | **0.142** | **0.134** | **0.139** | Ranks wrong patches at **~2x chance** on every split (`24.2%` recall in top 10%) |
+| **Churn baseline** | **0.142** | **0.134** | **0.139** | Ranks wrong patches at **~2× chance** on every split (`24.2%` recall in top 10%) |
 | Diff (17 features) | 0.176 (`+0.034`) | 0.148 (`+0.015`) | 0.181 (`+0.042`) | Leads churn point-wise, yet every 95% paired interval still crosses zero |
 | Process (14 features) | 0.124 (`-0.018`) | 0.113 (`-0.021`) | 0.112 (`-0.027`) | Falls within bootstrap noise of churn across splits |
 | AST Shape (32 features) | 0.099 (`-0.043`) | 0.108 (`-0.026`) | 0.127 (`-0.012`) | **Degrades precision** below churn (`[-0.106, -0.003]` on grouped split) |
@@ -47,7 +47,7 @@ Measured on the 871 clean patches (62 wrong, `0.071` chance base rate; full tabl
 
 ## 4. Expound & Collaborate (Failure Modes & Where to Zoom In)
 
-- **Why negative results save months:** Combining churn with all 64 features cleared zero on only 1 of 12 combined checks (leave-agent-out `0.200` AP), right at the 95% false-positive rate. Rather than overfitting 62 positives, the evidence proves we must scale labeled patches first, motivating the cost-modeled AWS k3s spot label farm ([docs/cost.md](docs/cost.md), [src/smoke.py](src/smoke.py)).
+- **Why negative results save months:** Combining churn with all 64 features cleared zero on only 1 of 12 combined checks (leave one agent out `0.200` AP), right at the 95% false-positive rate. Rather than overfitting 62 positives, the evidence proves we must scale labeled patches first, motivating the cost-modeled AWS k3s spot label farm ([docs/cost.md](docs/cost.md), [src/smoke.py](src/smoke.py)).
 - **Data contract quarantine:** Six patches labeled wrong in PatchDiff failed their own graded tests when re-checked against stored diffs (`src/contract.py` quarantines them automatically).
 - **Zoom in together:**
   - Interactive split and paired-CI explorer: [krutledge.com/apps/agent-patch-features/](https://krutledge.com/apps/agent-patch-features/)
