@@ -1,36 +1,36 @@
 # agent-patch-features
 
-Pre-registered evaluation pipeline testing diff, AST code-shape, and trajectory-process features against simple patch churn across 877 resolved SWE-bench Verified patches, plus a sharded Kubernetes / k3s full-suite labeling harness.
+Preregistered evaluation pipeline testing diff, AST code shape, and trajectory features against simple patch churn across 877 resolved SWE-bench Verified patches, plus a sharded Kubernetes / k3s labeling harness.
 
 ---
 
-## 1. The Problem (Whiteboard First)
+## Problem
 
 An automated coding patch can pass the grading tests in a benchmark and still break another developer test in the repository. Wang, Pradel, and Liu (ICSE 2026) ran every developer test under **877 resolved SWE-bench Verified patches** and found **68** that failed a developer test the gold patch passes.
 
-- **What goes wrong with naive ML evaluation:** Random train/test splits leak repository names and sibling patches of the same GitHub issue across splits, making high-dimensional AST features look artificially predictive on only 62 clean wrong patches.
-- **Core question:** Do interpretable diff, code-shape, or edit-trajectory features improve wrong-patch detection over simply sorting by patch size (churn), once issue, repository, and agent identity are held out strictly?
+- **What goes wrong with naive ML evaluation:** Random train/test splits leak repository names and sibling patches of the same GitHub issue across splits, making high dimensional AST features look artificially predictive on only 62 clean wrong patches.
+- **Core question:** Do interpretable diff, code shape, or edit trajectory features improve failure detection over simply sorting by patch size (churn), once issue, repository, and agent identity are held out strictly?
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["877 Resolved SWE-bench\nVerified Patches"] --> B["Quarantine & Audit\nDrop 6 stale positives\n871 clean / 62 wrong"]
-    B --> C["Pre-Committed Folds\nGrouped | Leave Repo Out |\nLeave Agent Out"]
+    B --> C["Locked Folds\nGrouped | Leave Repo Out |\nLeave Agent Out"]
     C --> D["Feature Families vs Churn\nDiff (17) | AST Shape (32) |\nProcess (14)"]
     D --> E["Paired Issue Bootstrap\n2,000 draws -> Motivates\nk3s Spot Label Farm"]
 ```
 
 ---
 
-## 2. Simplify (Baseline First)
+## Baselines
 
-Before testing 64 engineered features, the study locks a single pre-registered baseline and decision rule in git (`folds/` + `src/compare.py`):
+Before testing 64 engineered features, the study locks a single preregistered baseline and decision rule in git (`folds/` + `src/compare.py`):
 
 - **Baseline:** Rank patches strictly by **churn** (lines added plus lines deleted).
-- **Pre-committed rule:** A feature family beats churn only if the **lower bound of its 95% paired bootstrap difference** in average precision (resampled by issue across 2,000 draws) clears `0.000`.
+- **Locked rule:** A feature family beats churn only if the **lower bound of its 95% paired bootstrap difference** in average precision (resampled by issue across 2,000 draws) clears `0.000`.
 
 ---
 
-## 3. Presentable Evidence
+## Results
 
 <p align="center">
   <img src="docs/figures/churn-vs-feature-tables.svg" alt="Average precision across grouped, leave-repo-out, and leave-agent-out splits with 95% paired bootstrap differences vs. churn" width="820" />
@@ -49,13 +49,13 @@ Measured on the 871 clean patches (62 wrong, `0.071` chance base rate, with full
 
 ---
 
-## 4. Expound & Collaborate (Failure Modes & Where to Zoom In)
+## Failure Modes and Code Map
 
-- **Why negative results save months:** Combining churn with all 64 features cleared zero on only 1 of 12 combined checks (leave one agent out `0.200` AP), right at the 95% false-positive rate. Rather than overfitting 62 positives, the evidence proves we must scale labeled patches first, motivating the cost-modeled AWS k3s spot label farm ([docs/cost.md](docs/cost.md), [src/smoke.py](src/smoke.py)).
-- **Data contract quarantine:** Six patches labeled wrong in PatchDiff failed their own graded tests when re-checked against stored diffs (`src/contract.py` quarantines them automatically).
-- **Zoom in together:**
-  - Interactive split and paired-CI explorer: [krutledge.com/apps/agent-patch-features/](https://krutledge.com/apps/agent-patch-features/)
-  - Pre-committed folds and paired bootstrap comparison: [src/folds.py](src/folds.py) · [src/compare.py](src/compare.py)
+- **Why negative results save months:** Combining churn with all 64 features cleared zero on only 1 of 12 combined checks (leave one agent out `0.200` AP), right at the 95% false positive rate. Rather than overfitting 62 positives, the evidence proves we must scale labeled patches first, motivating the AWS k3s spot label farm ([docs/cost.md](docs/cost.md), [src/smoke.py](src/smoke.py)).
+- **Data contract quarantine:** Six patches labeled wrong in PatchDiff failed their own graded tests when rechecked against stored diffs (`src/contract.py` quarantines them automatically).
+- **Key files and interactive app:**
+  - Interactive split and paired CI explorer: [krutledge.com/apps/agent-patch-features/](https://krutledge.com/apps/agent-patch-features/)
+  - Locked folds and paired bootstrap comparison: [src/folds.py](src/folds.py) · [src/compare.py](src/compare.py)
   - Feature extractors (diff, AST shape, trajectory process): [src/features.py](src/features.py) · [src/shape.py](src/shape.py) · [src/process.py](src/process.py)
   - Sharded Kubernetes runner and AWS spot smoke test: [src/fullsuite_k8s.py](src/fullsuite_k8s.py) · [docs/smoke-test.md](docs/smoke-test.md)
 
