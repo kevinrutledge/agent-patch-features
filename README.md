@@ -32,7 +32,11 @@ Before testing 64 engineered features, the study locks a single pre-registered b
 
 ## 3. Presentable Evidence
 
-![Average precision across splits and paired 95% bootstrap difference vs churn](docs/figures/churn-vs-feature-tables.svg)
+<p align="center">
+  <img src="docs/figures/churn-vs-feature-tables.svg" alt="Average precision across grouped, leave-repo-out, and leave-agent-out splits with 95% paired bootstrap differences vs. churn" width="820" />
+  <br />
+  <em>Fig. 1. Average precision across locked evaluation splits (left) and 95% paired bootstrap differences against the churn baseline across 871 clean SWE-bench patches (right).</em>
+</p>
 
 Measured on the 871 clean patches (62 wrong, `0.071` chance base rate, with full tables in [docs/comparison.md](docs/comparison.md)):
 
